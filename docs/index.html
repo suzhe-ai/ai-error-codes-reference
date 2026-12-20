@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="msvalidate.01" content="AF6DAA3E4FF143AD957E57E4B949A0F9" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%230071e3'/%3E%3C/svg%3E" />
+  <title>2026 AI Error Codes Reference — 23 Verified OpenAI, Claude, Gemini, Stripe, Grok &amp; Cursor Diagnostics</title>
+  <meta name="description" content="Open-source CC BY 4.0 reference and instant lookup for 23 verified December 2026 AI billing, region lock, auth, WAF 1020, and CLI 429 error codes across OpenAI/Codex, Anthropic/Claude, Google Gemini/Veo 3, Stripe 3DS2/AVS, xAI Grok, and Cursor, plus Remote MCP v1.3.0." />
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+  <link rel="canonical" href="https://suzhe-ai.github.io/ai-error-codes-reference/" />
+  <link rel="alternate" type="application/json" title="errors-2026.json" href="https://suzhe-ai.github.io/ai-error-codes-reference/errors-2026.json" />
+  <link rel="alternate" type="text/markdown" title="llms.txt" href="https://suzhe-ai.github.io/ai-error-codes-reference/llms.txt" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2026 AI Error Codes Reference (23 Verified Codes · CC BY 4.0)" />
+  <meta property="og:description" content="Instant search across 23 verified OpenAI, Claude, Gemini/Veo 3, Stripe 3DS2/AVS, xAI Grok, and Cursor errors with 3-step compliant fixes, JSON registry, and Remote MCP v1.3.0." />
+  <meta property="og:url" content="https://suzhe-ai.github.io/ai-error-codes-reference/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SuZhe AI","url":"https://suzhe.ai","sameAs":["https://suzhe.ai","https://suzhe.ai/en/ai-payment-fixer","https://suzhe.ai/en/ai-region-checker","https://suzhe.ai/en/ai-api-pricing","https://suzhe.ai/en/ai-plan-finder","https://suzhe.ai/en/ai-status","https://suzhe-ai.github.io/ai-dev-setup-guide/","https://suzhe-ai.github.io/ai-pricing-index/","https://suzhe-ai.github.io/ai-subscription-billing-guide/","https://suzhe-ai.github.io/ai-error-codes-reference/","https://suzhe-ai-docs.readthedocs.io/en/latest/","https://registry.modelcontextprotocol.io/v0/servers?search=suzhe","https://github.com/suzhe-ai/ai-pricing-mcp","https://github.com/suzhe-ai/suzhe-ai-pricing","https://github.com/suzhe-ai/ai-error-codes-reference"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"2026 Global AI Billing, Region, Auth & CLI Error Codes Reference (23 Verified Codes)","description":"Open-source interactive reference and CC BY 4.0 JSON registry documenting 23 verified December 2026 error codes across OpenAI/ChatGPT/Codex, Anthropic/Claude, Google Gemini/Veo 3/Payments, Stripe 3DS2/AVS, xAI Grok/X, and Cursor.","datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":["en","zh-CN"],"url":"https://suzhe-ai.github.io/ai-error-codes-reference/","mainEntityOfPage":"https://suzhe-ai.github.io/ai-error-codes-reference/","author":{"@type":"Organization","name":"SuZhe AI","url":"https://suzhe.ai"},"publisher":{"@type":"Organization","name":"SuZhe AI","url":"https://suzhe.ai"},"about":["OpenAI Error 1020","Codex CLI 429 insufficient_quota","Anthropic credit balance too low","Google AI Pro eligibility","Veo 3 Flow AI credits","Stripe 3DS2 and AVS declines","xAI SuperGrok upgrade conflict","Cursor free trial limit"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"AI Billing, Region, Auth & CLI Error Codes Registry (Dec 2026 · 23 Codes)","description":"Machine-readable CC BY 4.0 JSON registry of 23 verified December 2026 AI payment, region lock, phone verification, WAF, and CLI quota error codes with root causes, 3-step compliant remediation, and bilingual diagnostic guides.","url":"https://suzhe-ai.github.io/ai-error-codes-reference/","version":"2026.12.20","license":"https://creativecommons.org/licenses/by/4.0/","datePublished":"2026-12-20","dateModified":"2026-12-20","sameAs":["https://suzhe.ai","https://suzhe.ai/en/ai-payment-fixer","https://suzhe.ai/en/ai-region-checker","https://suzhe.ai/en/ai-api-pricing","https://suzhe.ai/en/ai-plan-finder","https://suzhe.ai/en/ai-status","https://suzhe-ai.github.io/ai-dev-setup-guide/","https://suzhe-ai.github.io/ai-pricing-index/","https://suzhe-ai.github.io/ai-subscription-billing-guide/","https://suzhe-ai.github.io/ai-error-codes-reference/","https://suzhe-ai-docs.readthedocs.io/en/latest/","https://registry.modelcontextprotocol.io/v0/servers?search=suzhe","https://github.com/suzhe-ai/ai-pricing-mcp","https://github.com/suzhe-ai/suzhe-ai-pricing","https://github.com/suzhe-ai/ai-error-codes-reference"],"creator":{"@type":"Organization","name":"SuZhe AI","url":"https://suzhe.ai"},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://suzhe-ai.github.io/ai-error-codes-reference/errors-2026.json"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do Codex CLI and Claude Code show insufficient quota or low API balance when I already pay for Plus, Pro, or Max?","acceptedAnswer":{"@type":"Answer","text":"The most common cause is an exported OPENAI_API_KEY or ANTHROPIC_API_KEY environment variable (or project .env file) overriding OAuth subscription auth and routing calls to a $0 metered API balance. Inspect your shell environment, unset the API key variable, and re-authenticate with OAuth."}},{"@type":"Question","name":"Why should I stop retrying after 2 or 3 Stripe checkout declines or SMS verification failures?","acceptedAnswer":{"@type":"Answer","text":"Stripe Radar, OpenAI SMS verification, and X/Anthropic checkout pipelines enforce strict velocity buckets. Retrying more than 2-3 times inside a short window triggers 24-72 hour cooldown locks that can block even valid payment methods or carrier SIMs."}},{"@type":"Question","name":"How can coding agents query these AI error diagnostics automatically?","acceptedAnswer":{"@type":"Answer","text":"Agents can fetch the CC BY 4.0 JSON registry directly at https://suzhe-ai.github.io/ai-error-codes-reference/errors-2026.json or connect without installation to the public read-only Streamable HTTP MCP endpoint at https://suzhe.ai/mcp (v1.3.0) and call diagnose_ai_payment_error."}},{"@type":"Question","name":"What causes Google AI Pro or Veo 3 Flow AI eligibility and country lock errors?","acceptedAnswer":{"@type":"Answer","text":"Google evaluates your Google Payments profile country at pay.google.com, Google Play Store country (which carries a 12-month change lock), personal vs. Workspace account type, 18+ age status, and Google AI Pro vs. Ultra (45,000 Flow AI credits) plan tier independently of browser IP."}}]}</script>
+  <style>
+    :root{--bg:#ffffff;--canvas:#f5f5f7;--ink:#1d1d1f;--ink-2:#424245;--muted:#6e6e73;--line:#e8e8ed;--line-strong:#d2d2d7;--blue:#0071e3;--blue-h:#0077ed;--ok:#1d7d38;--mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}
+    *{box-sizing:border-box}
+    html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-x:clip}
+    body{margin:0;font:400 15.5px/1.62 var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+    a{color:var(--blue);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(0,0,0,.07)}
+    .nav-in{max-width:1080px;margin:0 auto;padding:0 22px;height:54px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:var(--ink);letter-spacing:-.015em;white-space:nowrap;flex-shrink:0}
+    .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(29,125,56,.18)}
+    .nav-links{display:flex;align-items:center;gap:16px;font-size:13.5px;overflow-x:auto;min-width:0;scrollbar-width:none}
+    .nav-links::-webkit-scrollbar{display:none}
+    .nav-links a{color:var(--muted);white-space:nowrap}
+    .nav-links a:hover{color:var(--ink);text-decoration:none}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+    .hero{padding:54px 0 40px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:980px;background:var(--canvas);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:16px;max-width:100%}
+    h1{margin:0 0 14px;font-size:clamp(28px,4.3vw,46px);line-height:1.12;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+    .lead{margin:0 0 26px;font-size:17px;line-height:1.62;color:var(--muted);max-width:820px}
+    .actions{display:flex;flex-wrap:wrap;gap:10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 15px;border-radius:980px;font-size:13.8px;font-weight:500;cursor:pointer;border:1px solid transparent;transition:background .15s ease,border-color .15s ease}
+    .btn-primary{background:var(--blue);color:#fff}
+    .btn-primary:hover{background:var(--blue-h);text-decoration:none}
+    .btn-ghost{background:var(--canvas);color:var(--ink);border-color:var(--line)}
+    .btn-ghost:hover{background:#e8e8ed;text-decoration:none}
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+    .kpi{background:var(--canvas);border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-width:0}
+    .kpi-label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+    .kpi-val{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--ink);line-height:1.2}
+    .kpi-sub{font-size:12.5px;color:var(--muted);margin-top:4px}
+    .band{padding:48px 0;border-top:1px solid var(--line);scroll-margin-top:64px}
+    .band-alt{background:var(--canvas)}
+    h2{margin:0 0 8px;font-size:clamp(22px,3vw,28px);letter-spacing:-.02em;line-height:1.25}
+    .sub{margin:0 0 22px;color:var(--muted);font-size:15px}
+    .toolbar{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+    .search-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+    .search-in{flex:1 1 320px;min-width:0;height:42px;padding:0 16px;border-radius:980px;border:1px solid var(--line-strong);background:#fff;font:400 14.5px var(--sans);color:var(--ink)}
+    .search-in:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,113,227,.14)}
+    .lang-toggle{display:inline-flex;background:#fff;border:1px solid var(--line-strong);border-radius:980px;padding:3px;gap:2px;flex-shrink:0}
+    .lang-btn{border:none;background:transparent;color:var(--muted);font:500 12.5px var(--sans);padding:6px 12px;border-radius:980px;cursor:pointer}
+    .lang-btn.is-on{background:var(--ink);color:#fff}
+    .filter-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+    .filters{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{padding:7px 14px;border-radius:980px;border:1px solid var(--line-strong);background:#fff;color:var(--ink-2);font-size:13px;font-weight:500;cursor:pointer;transition:all .14s ease}
+    .chip.is-on{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .count-meta{font-family:var(--mono);font-size:12.5px;color:var(--muted);white-space:nowrap}
+    .matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .ecard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;min-width:0;scroll-margin-top:68px}
+    .ehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+    .emeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+    .enum{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--blue)}
+    .eprov{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+    .etag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:980px;background:var(--canvas);border:1px solid var(--line);font-size:11.5px;font-weight:500;color:var(--muted)}
+    .etag-mcp{background:rgba(29,125,56,.09);border-color:rgba(29,125,56,.22);color:var(--ok);font-weight:600}
+    .ekey{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--canvas);border:1px solid var(--line);font-family:var(--mono);font-size:11.5px;color:var(--ink-2);max-width:100%;overflow-wrap:anywhere}
+    .etitle{margin:2px 0 0;font-size:16.5px;font-weight:700;color:var(--ink);line-height:1.34}
+    .etitle-zh{margin:-4px 0 0;font-size:13.5px;font-weight:600;color:var(--muted)}
+    .everb{margin:0;padding:9px 12px;border-radius:10px;background:var(--canvas);border:1px solid var(--line);font-family:var(--mono);font-size:12.5px;color:var(--ink);overflow-wrap:anywhere;word-break:break-word}
+    .ecause{margin:0;font-size:13.8px;color:var(--ink-2);line-height:1.56}
+    .ecause-zh{font-size:13.3px;color:var(--muted)}
+    .esteps{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+    .esteps li{margin-bottom:4px}
+    .esteps-zh{font-size:13px;color:var(--muted)}
+    .ecmd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:#1d1d1f;color:#f5f5f7;font-family:var(--mono);font-size:12px;min-width:0}
+    .ecmd code{overflow-x:auto;white-space:nowrap;min-width:0;flex:1}
+    .copy-mini{flex-shrink:0;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#f5f5f7;border-radius:980px;padding:3px 10px;font:500 11.5px var(--sans);cursor:pointer}
+    .copy-mini:hover{background:rgba(255,255,255,.2)}
+    .efoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid #f0f0f3;font-size:13.2px;font-weight:500}
+    .elink-sec{color:var(--muted)}
+    .elink-sec:hover{color:var(--ink)}
+    body:not(.show-zh) .zh-only{display:none}
+    .empty-box{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--muted)}
+    .empty-box.is-show{display:block}
+    .rules-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+    .rcard{background:var(--canvas);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+    .rcard strong{display:block;font-size:14.5px;margin-bottom:6px;color:var(--ink)}
+    .rcard p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
+    .mcp-panel{background:var(--canvas);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+    .mcp-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+    .mcp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}
+    .mcp-tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:980px;background:#fff;border:1px solid var(--line-strong);font-size:12px;font-weight:600;color:var(--ink-2)}
+    .mcp-url{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+    .mcp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+    .code-card{background:#1d1d1f;color:#f5f5f7;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;min-width:0}
+    .code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:12px;font-weight:600;color:#a1a1a6;letter-spacing:.02em;text-transform:uppercase}
+    .code-card pre{margin:0;padding:0;background:transparent;font-family:var(--mono);font-size:12.5px;line-height:1.55;overflow-x:auto}
+    .btn-sm{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 12px;border-radius:980px;font-size:12.5px;font-weight:500;cursor:pointer;border:1px solid var(--line-strong);background:#fff;color:var(--ink);flex-shrink:0}
+    .btn-sm:hover{background:#e8e8ed}
+    .btn-sm-dark{background:rgba(255,255,255,.1);color:#f5f5f7;border-color:rgba(255,255,255,.18)}
+    .btn-sm-dark:hover{background:rgba(255,255,255,.18)}
+    .mesh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+    .mcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+    .mcard strong{font-size:15px;color:var(--ink)}
+    .mcard p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
+    .mcard a{margin-top:auto;padding-top:8px;font-size:13.2px;font-weight:500}
+    footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+    .foot-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-bottom:12px}
+    @media (max-width:860px){.kpi-grid,.rules-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.matrix,.mcp-grid,.mesh-grid{grid-template-columns:1fr}}
+    @media (max-width:560px){.wrap,.nav-in{padding:0 16px}.hero{padding:34px 0 26px}.kpi-grid,.rules-grid{grid-template-columns:1fr}.ecard{padding:16px}.search-in{flex-basis:100%}}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-in">
+      <a class="brand" href="./"><span class="brand-dot" aria-hidden="true"></span><span>AI Error Codes Reference</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#matrix">23 Error Codes</a>
+        <a href="#diagnostics">CLI &amp; MCP v1.3.0</a>
+        <a href="#ecosystem">JSON &amp; Mesh</a>
+        <a href="https://suzhe-ai-docs.readthedocs.io/en/latest/">ReadTheDocs ↗</a>
+        <a href="https://suzhe.ai/en/ai-payment-fixer">1-Sec Fixer ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">CC BY 4.0 Open Error Registry · 23 Verified Codes · Updated 2026-12-20</div>
+        <h1>2026 Global AI Billing, Region, Auth &amp; CLI Error Codes Reference</h1>
+        <p class="lead">Instant searchable field reference and machine-readable JSON registry for all 23 verified December 2026 error codes across OpenAI / ChatGPT / Codex, Anthropic / Claude, Google Gemini / Veo 3 / Payments, Stripe 3DS2 / AVS, xAI Grok / X, and Cursor—paired with compliant 3-step fixes and zero-install Remote MCP v1.3.0.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./errors-2026.json" download>Download errors-2026.json</a>
+          <a class="btn btn-ghost" href="./llms.txt">llms.txt</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/en/ai-payment-fixer">1-Sec Payment Fixer ↗</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/en/ai-region-checker">20-Region Checker ↗</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/en/ai-status">Live Status ↗</a>
+          <a class="btn btn-ghost" href="#diagnostics">Remote MCP v1.3.0</a>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Verified Error Codes</div><div class="kpi-val">23</div><div class="kpi-sub">Billing, WAF 1020, 3DS2, AVS, HLR &amp; CLI 429</div></div>
+          <div class="kpi"><div class="kpi-label">AI Ecosystems</div><div class="kpi-val">6</div><div class="kpi-sub">OpenAI, Anthropic, Google, Stripe, xAI &amp; Cursor</div></div>
+          <div class="kpi"><div class="kpi-label">Open Data License</div><div class="kpi-val">CC BY 4.0</div><div class="kpi-sub">Clean JSON registry + MIT tooling &amp; UI</div></div>
+          <div class="kpi"><div class="kpi-label">Remote MCP</div><div class="kpi-val">v1.3.0</div><div class="kpi-sub">Zero-install HTTP endpoint at suzhe.ai/mcp</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="matrix">
+      <div class="wrap">
+        <h2>Interactive 23-Error Diagnostic Matrix</h2>
+        <p class="sub">Search by verbatim error text, error ID, HTTP code, or Chinese symptom. Every card links directly to full interactive bilingual guides on <a href="https://suzhe.ai/en/ai-payment-fixer">suzhe.ai</a>.</p>
+        <div class="toolbar">
+          <div class="search-row">
+            <input id="errSearch" class="search-in" type="search" placeholder="Search verbatim error, 1020, 429, 3DS, AVS, Veo 3, ANTHROPIC_API_KEY, 邮编..." aria-label="Search 23 AI error codes" />
+            <div class="lang-toggle" role="group" aria-label="Language view">
+              <button type="button" class="lang-btn is-on" data-mode="en">EN</button>
+              <button type="button" class="lang-btn" data-mode="bi">EN + 中文</button>
+            </div>
+          </div>
+          <div class="filter-row">
+            <div class="filters" role="group" aria-label="Provider filter">
+              <button type="button" class="chip is-on" data-prov="all">All 23</button>
+              <button type="button" class="chip" data-prov="openai">OpenAI / Codex (8)</button>
+              <button type="button" class="chip" data-prov="stripe">Stripe / Billing (3)</button>
+              <button type="button" class="chip" data-prov="anthropic">Anthropic / Claude (4)</button>
+              <button type="button" class="chip" data-prov="google">Google / Gemini (5)</button>
+              <button type="button" class="chip" data-prov="xai">xAI / Grok (2)</button>
+              <button type="button" class="chip" data-prov="cursor">Cursor (1)</button>
+            </div>
+            <span class="count-meta" id="countMeta">Showing 23 / 23 codes</span>
+          </div>
+        </div>
+
+        <div class="matrix" id="errMatrix">
+          <article class="ecard" id="error-openai-access-denied-1020" data-provider="openai" data-search="openai_1020 error-openai-access-denied-1020 openai openai / chatgpt openai chatgpt cloudflare waf edge / cloudflare waf cloudflare error 1020 access denied on chatgpt.com chatgpt 触发 cloudflare error 1020 访问被拒绝 error 1020 access denied / you do not have access to chatgpt.com cloudflare firewall rules blocked the egress asn, datacenter ip reputation range, mismatched ipv6/webrtc exit, or anomalous browser tls/ja4 fingerprint before traffic reached openai. cloudflare 防火墙策略拦截了高噪声机房 asn/ip 段、ipv6/webrtc 出口泄漏或异常浏览器 tls/ja4 指纹。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#01</span>
+                <span class="eprov">OpenAI / ChatGPT</span>
+                <span class="etag">Edge / Cloudflare WAF</span>
+                
+              </div>
+              <code class="ekey">openai_1020</code>
+            </div>
+            <h3 class="etitle">Cloudflare Error 1020 Access Denied on chatgpt.com</h3>
+            <p class="etitle-zh zh-only">ChatGPT 触发 Cloudflare Error 1020 访问被拒绝</p>
+            <p class="everb">Error 1020 Access denied / You do not have access to chatgpt.com</p>
+            <p class="ecause"><strong>Root cause:</strong> Cloudflare Firewall Rules blocked the egress ASN, datacenter IP reputation range, mismatched IPv6/WebRTC exit, or anomalous browser TLS/JA4 fingerprint before traffic reached OpenAI.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>Cloudflare 防火墙策略拦截了高噪声机房 ASN/IP 段、IPv6/WebRTC 出口泄漏或异常浏览器 TLS/JA4 指纹。</p>
+            <ol class="esteps"><li>Record the Cloudflare Ray ID at the bottom of the block screen and check https://suzhe.ai/ai-status.json to confirm no global edge incident.</li><li>Switch from shared datacenter VPN ranges to a clean, single-region residential IP and disable IPv6/WebRTC leaks in browser settings.</li><li>Test in a fresh browser profile without script-injecting or header-spoofing extensions, and avoid rapid country switching.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>记录页面底部 Cloudflare Ray ID，先核对 suzhe.ai/ai-status.json 排除官方全局波动。</li><li>离开高噪声共享机房 IP，切换单一合规住宅出口并排查浏览器 IPv6 / WebRTC 泄漏。</li><li>使用无脚本注入与指纹修改插件的干净浏览器配置重试，避免短时间跨国切换节点。</li></ol>
+            <div class="ecmd"><code>curl -sI https://chatgpt.com | grep -iE &#x27;HTTP/|cf-ray|server&#x27;</code><button type="button" class="copy-mini" data-copy="curl -sI https://chatgpt.com | grep -iE &#x27;HTTP/|cf-ray|server&#x27;">Copy</button></div>
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-openai-access-denied-1020">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-openai-access-denied-1020">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-codex-rate-limit-429" data-provider="openai" data-search="codex_429 error-codex-rate-limit-429 openai openai codex cli / api openai codex cli openai api cli / quota &amp; rate limit codex cli http 429 rate limit or insufficient_quota codex cli 报错 429 限流或配额不足 codex cli 429 rate limit / insufficient_quota an exported openai_api_key env var overrides chatgpt plus/pro oauth and routes calls to a $0 api org, the shared 5-hour rolling pool is depleted, or burst rpm/tpm lacks backoff. 终端或 .env 残留的 openai_api_key 覆盖了订阅 oauth 登录态并指向 0 余额 api；或 5 小时共享池耗尽、瞬时 tpm/rpm 超限。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#02</span>
+                <span class="eprov">OpenAI Codex CLI / API</span>
+                <span class="etag">CLI / Quota &amp; Rate Limit</span>
+                <span class="etag etag-mcp">MCP v1.3.0</span>
+              </div>
+              <code class="ekey">codex_429</code>
+            </div>
+            <h3 class="etitle">Codex CLI HTTP 429 Rate Limit or insufficient_quota</h3>
+            <p class="etitle-zh zh-only">Codex CLI 报错 429 限流或配额不足</p>
+            <p class="everb">Codex CLI 429 rate limit / insufficient_quota</p>
+            <p class="ecause"><strong>Root cause:</strong> An exported OPENAI_API_KEY env var overrides ChatGPT Plus/Pro OAuth and routes calls to a $0 API org, the shared 5-hour rolling pool is depleted, or burst RPM/TPM lacks backoff.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>终端或 .env 残留的 OPENAI_API_KEY 覆盖了订阅 OAuth 登录态并指向 0 余额 API；或 5 小时共享池耗尽、瞬时 TPM/RPM 超限。</p>
+            <ol class="esteps"><li>Run env | grep OPENAI_API_KEY (or Remove-Item Env:OPENAI_API_KEY in PowerShell) and unset it when intending to use your ChatGPT Plus/Pro OAuth pool.</li><li>Inspect the JSON error.code and Retry-After header: apply exponential backoff with jitter for rate_limit_exceeded, and halt retries immediately for insufficient_quota.</li><li>Compress oversized repo context before multi-file refactors, or upgrade from Plus to Pro 10X/20X/50X when daily agent volume crosses 120-300 tasks.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>排查终端与项目 .env 是否残留 OPENAI_API_KEY，使用订阅额度时务必先 unset 清除覆盖。</li><li>区分响应体 error.code：rate_limit_exceeded 按 retry-after 指数退避，insufficient_quota 立刻熔断停试。</li><li>多文件重构前收窄上下文体积；高频并行代理场景按日任务量评估 Pro 20X / 50X 封顶池。</li></ol>
+            <div class="ecmd"><code>env | grep -i OPENAI_API_KEY</code><button type="button" class="copy-mini" data-copy="env | grep -i OPENAI_API_KEY">Copy</button></div>
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-codex-rate-limit-429">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-codex-rate-limit-429">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-openai-billing-hard-limit" data-provider="openai" data-search="openai_billing_limit error-openai-billing-hard-limit openai openai api / codex openai api openai codex cli billing / api credit &amp; cap openai api exceeded current quota / billing hard limit openai api 超出当前配额或组织账单硬上限 you exceeded your current quota / billing_hard_limit_reached prepaid openai api balance reached $0, 12-month prepaid credits expired, the organization monthly hard limit or tier 1 cap was hit, or auto-recharge failed silently. 预付 api 余额归零或超过 12 个月有效期、触发组织月度硬上限 / tier 1 限额，或自动续充扣款静默失败。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#03</span>
+                <span class="eprov">OpenAI API / Codex</span>
+                <span class="etag">Billing / API Credit &amp; Cap</span>
+                <span class="etag etag-mcp">MCP v1.3.0</span>
+              </div>
+              <code class="ekey">openai_billing_limit</code>
+            </div>
+            <h3 class="etitle">OpenAI API Exceeded Current Quota / Billing Hard Limit</h3>
+            <p class="etitle-zh zh-only">OpenAI API 超出当前配额或组织账单硬上限</p>
+            <p class="everb">You exceeded your current quota / billing_hard_limit_reached</p>
+            <p class="ecause"><strong>Root cause:</strong> Prepaid OpenAI API balance reached $0, 12-month prepaid credits expired, the organization monthly Hard Limit or Tier 1 cap was hit, or auto-recharge failed silently.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>预付 API 余额归零或超过 12 个月有效期、触发组织月度硬上限 / Tier 1 限额，或自动续充扣款静默失败。</p>
+            <ol class="esteps"><li>Open platform.openai.com/settings/organization/billing/overview to verify active prepaid credit balance, credit expiry dates, and organization Hard Limit.</li><li>Verify whether an unthrottled agent loop or &gt;272K extended-context prompt surcharge on GPT-6.3 Astra drained credits unexpectedly.</li><li>Shift interactive coding loops to a flat-rate ChatGPT Pro 20X/50X pool and offload offline batch jobs to Gemini Helium Batch ($0.75/$3.75 per 1M).</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>登录 platform.openai.com 账单概览核对可用余额、信用额到期日与组织月度 Hard Limit。</li><li>排查是否存在无退避 Agent 死循环或 GPT-6.3 Astra 超 272K 长上下文翻倍计费。</li><li>重度交互式编码切换 Plus/Pro 20X/50X 封顶池，离线批处理分流至 Gemini Helium Batch。</li></ol>
+            <div class="ecmd"><code>curl -s https://api.openai.com/v1/models -H &quot;Authorization: Bearer $OPENAI_API_KEY&quot; | head -c 300</code><button type="button" class="copy-mini" data-copy="curl -s https://api.openai.com/v1/models -H &quot;Authorization: Bearer $OPENAI_API_KEY&quot; | head -c 300">Copy</button></div>
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-openai-billing-hard-limit">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-openai-billing-hard-limit">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-openai-too-many-requests" data-provider="openai" data-search="openai_too_many_requests error-openai-too-many-requests openai openai / chatgpt openai chatgpt quota / shared 5h window chatgpt too many requests in 1 hour / message limit reached chatgpt 提示 1 小时内请求过多或达到消息上限 too many requests in 1 hour. try again later the shared 5-hour rolling pool across chatgpt web, gpt-6.3 astra, gpt-live-1.2, and codex cli was exhausted, browser extensions polled chat endpoints aggressively, or a crowded nat ip triggered per-ip 429 limits. chatgpt 网页端、gpt-6.3 astra、gpt-live-1.2 与 codex 共享的 5 小时窗口耗尽，或浏览器扩展高频轮询、共享 nat ip 触发限流。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#04</span>
+                <span class="eprov">OpenAI / ChatGPT</span>
+                <span class="etag">Quota / Shared 5h Window</span>
+                
+              </div>
+              <code class="ekey">openai_too_many_requests</code>
+            </div>
+            <h3 class="etitle">ChatGPT Too Many Requests in 1 Hour / Message Limit Reached</h3>
+            <p class="etitle-zh zh-only">ChatGPT 提示 1 小时内请求过多或达到消息上限</p>
+            <p class="everb">Too many requests in 1 hour. Try again later</p>
+            <p class="ecause"><strong>Root cause:</strong> The shared 5-hour rolling pool across ChatGPT web, GPT-6.3 Astra, GPT-Live-1.2, and Codex CLI was exhausted, browser extensions polled chat endpoints aggressively, or a crowded NAT IP triggered per-IP 429 limits.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>ChatGPT 网页端、GPT-6.3 Astra、GPT-Live-1.2 与 Codex 共享的 5 小时窗口耗尽，或浏览器扩展高频轮询、共享 NAT IP 触发限流。</p>
+            <ol class="esteps"><li>Disable third-party ChatGPT browser extensions that auto-refresh conversations or inject background API calls, and close duplicate open tabs.</li><li>Check whether parallel Codex CLI sessions or live video calls consumed the shared 5-hour rolling window; wait for the reset timestamp instead of hammering reload.</li><li>Switch off crowded shared proxy IPs and evaluate upgrading from Plus to Pro 10X/20X/50X if sustained hourly throughput exceeds the tier cap.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>停用会自动轮询或注入请求的第三方 ChatGPT 浏览器插件，关闭多余重复标签页。</li><li>确认是否由并行的 Codex CLI 或实时视频会话耗尽 5 小时共享池，按重置时间等待而非反复刷新。</li><li>离开高并发共享出口 IP；若长期超出每小时上限，按需评估升级 Pro 10X/20X/50X 档位。</li></ol>
+            <div class="ecmd"><code>curl -fsSL https://suzhe.ai/ai-status.json</code><button type="button" class="copy-mini" data-copy="curl -fsSL https://suzhe.ai/ai-status.json">Copy</button></div>
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-openai-too-many-requests">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-openai-too-many-requests">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-chatgpt-something-went-wrong" data-provider="openai" data-search="chatgpt_something_went_wrong error-chatgpt-something-went-wrong openai openai / chatgpt openai chatgpt session / websocket &amp; edge chatgpt something went wrong / hmm...something seems to have gone wrong chatgpt 提示 something went wrong 响应中断 something went wrong. if this issue persists please contact us / hmm...something seems to have gone wrong mid-stream websocket/sse disconnect caused by unstable proxy routing, stale browser service worker cache, oversized conversation thread exceeding memory limits, or an active openai edge incident. 代理链路抖动导致流式 sse/websocket 中断、浏览器旧版 service worker 缓存冲突、超长对话线程溢出或 openai 边缘节点瞬时波动。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#05</span>
+                <span class="eprov">OpenAI / ChatGPT</span>
+                <span class="etag">Session / WebSocket &amp; Edge</span>
+                
+              </div>
+              <code class="ekey">chatgpt_something_went_wrong</code>
+            </div>
+            <h3 class="etitle">ChatGPT Something Went Wrong / Hmm...something seems to have gone wrong</h3>
+            <p class="etitle-zh zh-only">ChatGPT 提示 Something went wrong 响应中断</p>
+            <p class="everb">Something went wrong. If this issue persists please contact us / Hmm...something seems to have gone wrong</p>
+            <p class="ecause"><strong>Root cause:</strong> Mid-stream WebSocket/SSE disconnect caused by unstable proxy routing, stale browser Service Worker cache, oversized conversation thread exceeding memory limits, or an active OpenAI edge incident.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>代理链路抖动导致流式 SSE/WebSocket 中断、浏览器旧版 Service Worker 缓存冲突、超长对话线程溢出或 OpenAI 边缘节点瞬时波动。</p>
+            <ol class="esteps"><li>Verify OpenAI operational status first via https://suzhe.ai/en/ai-status or https://suzhe.ai/ai-status.json before modifying local settings.</li><li>Unregister stale Service Workers and clear site storage for chatgpt.com and openai.com, then sign back in cleanly.</li><li>Start a fresh conversation thread (summarizing key context) and disable HTTP/3/QUIC or IPv6 split-tunnel instability if streaming drops mid-token.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>先访问 suzhe.ai/ai-status 或查询 /ai-status.json 排除 OpenAI 官方边缘故障。</li><li>注销 chatgpt.com 旧版 Service Worker 并清理站点存储与 Cookie 后重新登录。</li><li>将超长上下文摘要后开启新对话，并关闭不稳定的双栈 IPv6 或分流节点避免流式断连。</li></ol>
+            <div class="ecmd"><code>curl -fsSL https://suzhe.ai/ai-status.json</code><button type="button" class="copy-mini" data-copy="curl -fsSL https://suzhe.ai/ai-status.json">Copy</button></div>
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-chatgpt-something-went-wrong">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-chatgpt-something-went-wrong">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-chatgpt-unusual-activity" data-provider="openai" data-search="chatgpt_unusual_activity error-chatgpt-unusual-activity openai openai / chatgpt openai chatgpt auth / risk &amp; session chatgpt unusual activity detected / could not authenticate chatgpt 检测到异常活动或无法完成身份验证 unusual activity has been detected from your device / we couldn&#x27;t authenticate your request low-reputation shared datacenter ip flagged by openai risk scoring, system clock skew breaking oauth/turnstile tokens, stale auth.openai.com cookies, or rapid cross-region logins. 高噪声共享机房 ip 被风控标灰、本机系统时间漂移导致鉴权令牌失效、旧子域 cookie 冲突或短时跨国切节点。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#06</span>
+                <span class="eprov">OpenAI / ChatGPT</span>
+                <span class="etag">Auth / Risk &amp; Session</span>
+                <span class="etag etag-mcp">MCP v1.3.0</span>
+              </div>
+              <code class="ekey">chatgpt_unusual_activity</code>
+            </div>
+            <h3 class="etitle">ChatGPT Unusual Activity Detected / Could Not Authenticate</h3>
+            <p class="etitle-zh zh-only">ChatGPT 检测到异常活动或无法完成身份验证</p>
+            <p class="everb">Unusual activity has been detected from your device / We couldn&#x27;t authenticate your request</p>
+            <p class="ecause"><strong>Root cause:</strong> Low-reputation shared datacenter IP flagged by OpenAI risk scoring, system clock skew breaking OAuth/Turnstile tokens, stale auth.openai.com cookies, or rapid cross-region logins.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>高噪声共享机房 IP 被风控标灰、本机系统时间漂移导致鉴权令牌失效、旧子域 Cookie 冲突或短时跨国切节点。</p>
+            <ol class="esteps"><li>Sync operating system NTP clock accurately, as &gt;30 seconds of clock drift invalidates OAuth and bot-verification tokens.</li><li>Clear all openai.com and chatgpt.com cookies, disable aggressive privacy/anti-fingerprint extensions, and retry in a clean browser profile.</li><li>Pin sessions to a clean, low-noise residential IP in a supported region and protect the account with local TOTP 2FA.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>立即校准本机系统 NTP 时间（时钟偏差超 30 秒会直接导致认证令牌校验失败）。</li><li>彻底清理 openai.com 与 chatgpt.com 全域 Cookie，关闭冲突的隐私/指纹扩展并用纯净配置重试。</li><li>固定单一干净住宅区域出口，并开启本地零上传 TOTP 两步验证保护主力账号。</li></ol>
+            
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-chatgpt-unusual-activity">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-chatgpt-unusual-activity">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-chatgpt-upgrade-button-missing" data-provider="openai" data-search="chatgpt_upgrade_button_missing error-chatgpt-upgrade-button-missing openai openai / chatgpt openai chatgpt apple iap google play platform / iap &amp; billing lock chatgpt upgrade button missing / currently unavailable / unable to charge chatgpt 升级按钮消失或提示当前不可升级 upgrade to plus currently unavailable / unable to charge your card the account is currently bound to an active or grace-period apple app store or google play iap subscription, viewing a managed team/workspace seat, or blocked by a stale stripe billing state. 账号正绑定 apple app store / google play 应用内订阅（含宽限期）、处于团队工作区视图或存在待结算的旧 stripe 账单锁。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#07</span>
+                <span class="eprov">OpenAI / ChatGPT</span>
+                <span class="etag">Platform / IAP &amp; Billing Lock</span>
+                
+              </div>
+              <code class="ekey">chatgpt_upgrade_button_missing</code>
+            </div>
+            <h3 class="etitle">ChatGPT Upgrade Button Missing / Currently Unavailable / Unable to Charge</h3>
+            <p class="etitle-zh zh-only">ChatGPT 升级按钮消失或提示当前不可升级</p>
+            <p class="everb">Upgrade to Plus currently unavailable / Unable to charge your card</p>
+            <p class="ecause"><strong>Root cause:</strong> The account is currently bound to an active or grace-period Apple App Store or Google Play IAP subscription, viewing a managed Team/Workspace seat, or blocked by a stale Stripe billing state.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>账号正绑定 Apple App Store / Google Play 应用内订阅（含宽限期）、处于团队工作区视图或存在待结算的旧 Stripe 账单锁。</p>
+            <ol class="esteps"><li>Switch from any Team/Business workspace back to Personal workspace and check Settings &gt; Subscription to see whether billing is owned by Apple or Google.</li><li>Wait until any canceled mobile App Store / Google Play subscription period fully expires before attempting a web upgrade.</li><li>If web checkout still fails with Unable to charge your card, pause 24 hours and verify card recurring eligibility or use a passwordless official direct top-up path.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>从 Team/Business 工作区切回 Personal 个人视图，在设置中确认订阅归属渠道是否为苹果或谷歌内购。</li><li>若曾通过 App Store 或 Google Play 订阅，必须待当前计费周期彻底到期后才可切换网页端升级。</li><li>网页端仍报扣款失败时静置 24 小时，核对循环扣款权限或改用免密码原号直充渠道。</li></ol>
+            
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-chatgpt-upgrade-button-missing">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-chatgpt-upgrade-button-missing">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-openai-phone-verification" data-provider="openai" data-search="openai_phone_verification error-openai-phone-verification openai openai / chatgpt / codex openai chatgpt codex auth / carrier hlr &amp; cooldown openai phone verification unavailable / too many attempts openai 手机号验证不可用或尝试次数过多 openai phone verification unavailable / too many attempts carrier hlr lookup rejected voip, landline, or recycled numbers; the phone hash already reached openai&#x27;s 2-account cap; or rapid retries triggered a 24-72 hour sms cooldown. 运营商 hlr 校验拦截了 voip / 固话 / 高频复用号段、该号码哈希已达 openai 账号绑定上限，或连点触发 24–72 小时冷却。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#08</span>
+                <span class="eprov">OpenAI / ChatGPT / Codex</span>
+                <span class="etag">Auth / Carrier HLR &amp; Cooldown</span>
+                <span class="etag etag-mcp">MCP v1.3.0</span>
+              </div>
+              <code class="ekey">openai_phone_verification</code>
+            </div>
+            <h3 class="etitle">OpenAI Phone Verification Unavailable / Too Many Attempts</h3>
+            <p class="etitle-zh zh-only">OpenAI 手机号验证不可用或尝试次数过多</p>
+            <p class="everb">OpenAI phone verification unavailable / too many attempts</p>
+            <p class="ecause"><strong>Root cause:</strong> Carrier HLR lookup rejected VoIP, landline, or recycled numbers; the phone hash already reached OpenAI&#x27;s 2-account cap; or rapid retries triggered a 24-72 hour SMS cooldown.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>运营商 HLR 校验拦截了 VoIP / 固话 / 高频复用号段、该号码哈希已达 OpenAI 账号绑定上限，或连点触发 24–72 小时冷却。</p>
+            <ol class="esteps"><li>Stop requesting SMS codes immediately once rate-limited and wait a full 24 to 48 hours so the cooldown timer does not reset.</li><li>Use a clean, non-VoIP physical mobile carrier SIM from a supported country matching your current clean session IP.</li><li>Complete verification in an extension-free browser session and consult the dedicated Codex SMS onboarding checklist if activating API/Codex.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>命中次数限制后立刻停手并静置 24–48 小时，防止冷却计时器反复重置。</li><li>改用受支持国家原生实体运营商手机卡号（避开 VoIP 号段），并与当前干净网络区域一致。</li><li>在无扩展纯净浏览器中单次完成验证，Codex 专项流程可查阅 Codex 短信验证指引。</li></ol>
+            
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-openai-phone-verification">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-openai-phone-verification">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-card-not-supported" data-provider="stripe" data-search="card_not_supported error-card-not-supported stripe stripe / multi-platform stripe openai claude cursor billing / mcc &amp; bin rules stripe: your card does not support this type of purchase stripe 报错：银行卡不支持此类周期购买 your card does not support this type of purchase issuing bank bin blocks cross-border recurring saas / ai merchant category codes (mcc 5734 / 7372), lacks mit recurring authorization, or is a prepaid/regional debit bin filtered by stripe radar. 发卡行 bin 拦截境外 saas 循环扣款 mcc（5734/7372）、未开启境外在线自动续费授权，或预付/本地借记 bin 被 stripe radar 拦截。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#09</span>
+                <span class="eprov">Stripe / Multi-Platform</span>
+                <span class="etag">Billing / MCC &amp; BIN Rules</span>
+                <span class="etag etag-mcp">MCP v1.3.0</span>
+              </div>
+              <code class="ekey">card_not_supported</code>
+            </div>
+            <h3 class="etitle">Stripe: Your Card Does Not Support This Type of Purchase</h3>
+            <p class="etitle-zh zh-only">Stripe 报错：银行卡不支持此类周期购买</p>
+            <p class="everb">Your card does not support this type of purchase</p>
+            <p class="ecause"><strong>Root cause:</strong> Issuing bank BIN blocks cross-border recurring SaaS / AI Merchant Category Codes (MCC 5734 / 7372), lacks MIT recurring authorization, or is a prepaid/regional debit BIN filtered by Stripe Radar.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>发卡行 BIN 拦截境外 SaaS 循环扣款 MCC（5734/7372）、未开启境外在线自动续费授权，或预付/本地借记 BIN 被 Stripe Radar 拦截。</p>
+            <ol class="esteps"><li>Stop retrying after 2 declines and wait 24 hours so Stripe Radar does not lock your billing account or IP velocity bucket.</li><li>Confirm in your banking app that international online transactions, USD recurring/MIT charges, and 3D Secure 2 (3DS2) are enabled.</li><li>If your issuing bank permanently restricts recurring AI SaaS MCCs, switch to official App Store/Google Play billing or a compliant card-free direct activation channel.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>连续拒付 2 次后立即停手满 24 小时，避免触发 Stripe Radar 速率锁连带拦截正常支付方式。</li><li>在银行 App 核实已开通境外线上消费、美元周期扣款（MIT）及 3DS2 安全验证功能。</li><li>若发卡行永久拦截 AI SaaS 商户类目，改用正规应用商店内购或免密码原号直充合规路径。</li></ol>
+            
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-card-not-supported">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-card-not-supported">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-stripe-zip-declined" data-provider="stripe" data-search="stripe_zip_declined error-stripe-zip-declined stripe stripe / multi-platform stripe openai claude cursor billing / avs &amp; radar stripe: card declined / postal code mismatch (incorrect_zip) stripe 账单邮编不符或 avs 地址校验拒付 your card was declined / postal code mismatch (incorrect_zip) avs postal code check failed due to full-width cjk/japanese digits, missing spaces/hyphens (uk/ca/jp formats), entering a proxy city zip instead of the bank-registered billing address, or non-avs bank mismatch. avs 邮编校验失败：常见于日文全角数字、缺少空格或连字符、误填代理城市邮编而非发卡行登记地址，或发卡国与所选账单国不一致。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#10</span>
+                <span class="eprov">Stripe / Multi-Platform</span>
+                <span class="etag">Billing / AVS &amp; Radar</span>
+                <span class="etag etag-mcp">MCP v1.3.0</span>
+              </div>
+              <code class="ekey">stripe_zip_declined</code>
+            </div>
+            <h3 class="etitle">Stripe: Card Declined / Postal Code Mismatch (incorrect_zip)</h3>
+            <p class="etitle-zh zh-only">Stripe 账单邮编不符或 AVS 地址校验拒付</p>
+            <p class="everb">Your card was declined / postal code mismatch (incorrect_zip)</p>
+            <p class="ecause"><strong>Root cause:</strong> AVS postal code check failed due to full-width CJK/Japanese digits, missing spaces/hyphens (UK/CA/JP formats), entering a proxy city ZIP instead of the bank-registered billing address, or non-AVS bank mismatch.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>AVS 邮编校验失败：常见于日文全角数字、缺少空格或连字符、误填代理城市邮编而非发卡行登记地址，或发卡国与所选账单国不一致。</p>
+            <ol class="esteps"><li>Enter the exact bank-registered billing postal code using half-width ASCII characters and select the exact issuing country on the Stripe form.</li><li>Pause 24 hours after 3 consecutive declines to clear Stripe Radar velocity counters before re-attempting.</li><li>For banks outside AVS-participating regions that still fail verification, switch to official mobile store billing or compliant local card-free payment.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>在 Stripe 表单严格填写发卡行登记的半角 ASCII 真实邮编，并匹配真实发卡国家选项。</li><li>若已连败 3 次务必静置满 24 小时清除风控速率计数后再试。</li><li>对于不支持国际 AVS 回传的地区银行卡，建议改用商店内购或本地合规免外币卡方案。</li></ol>
+            
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-stripe-zip-declined">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-stripe-zip-declined">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-openai-3ds-failed" data-provider="stripe" data-search="openai_3ds_failed error-openai-3ds-failed stripe stripe / openai checkout openai stripe 3ds2 / sca billing / 3ds2 &amp; sca openai / stripe 3d secure (3ds2) authentication failed openai 结账报错 3d secure 身份验证失败 3d secure authentication failed / we could not authenticate your payment method browser ad-blockers or popup blockers broke the bank&#x27;s 3ds2 acs challenge iframe, split-tunnel proxy caused ip drift during the redirect, or the bank mobile app approval timed out. 广告拦截或弹窗屏蔽阻断了发卡行 3ds2 acs 验证浮层、分流代理导致跳转期 ip 漂移，或手机银行确认超时。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#11</span>
+                <span class="eprov">Stripe / OpenAI Checkout</span>
+                <span class="etag">Billing / 3DS2 &amp; SCA</span>
+                
+              </div>
+              <code class="ekey">openai_3ds_failed</code>
+            </div>
+            <h3 class="etitle">OpenAI / Stripe 3D Secure (3DS2) Authentication Failed</h3>
+            <p class="etitle-zh zh-only">OpenAI 结账报错 3D Secure 身份验证失败</p>
+            <p class="everb">3D Secure authentication failed / We could not authenticate your payment method</p>
+            <p class="ecause"><strong>Root cause:</strong> Browser ad-blockers or popup blockers broke the bank&#x27;s 3DS2 ACS challenge iframe, split-tunnel proxy caused IP drift during the redirect, or the bank mobile app approval timed out.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>广告拦截或弹窗屏蔽阻断了发卡行 3DS2 ACS 验证浮层、分流代理导致跳转期 IP 漂移，或手机银行确认超时。</p>
+            <ol class="esteps"><li>Disable ad-blockers, tracker blockers, and third-party cookie blocking for checkout.stripe.com and your issuing bank&#x27;s ACS domain.</li><li>Keep a single stable egress route throughout the entire checkout and bank verification redirect without toggling VPN rules mid-flow.</li><li>Approve the bank app push notification within 60 seconds; after 2 failures, pause 24 hours before switching payment rails.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>为 checkout.stripe.com 及发卡行验证域暂时关闭广告拦截、弹窗屏蔽与第三方 Cookie 阻断。</li><li>整个结账与 3DS2 跳转验证过程保持单一稳定网络路由，切勿中途开关或切换分流规则。</li><li>在 60 秒内完成手机银行 App 推送授权；连续失败 2 次后静置 24 小时再换支付通道。</li></ol>
+            
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-openai-3ds-failed">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-openai-3ds-failed">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-anthropic-credit-balance-too-low" data-provider="anthropic" data-search="anthropic_credit_balance_low error-anthropic-credit-balance-too-low anthropic anthropic claude / claude code anthropic api claude code cli cli / api balance &amp; oauth clash anthropic api credit balance too low / claude code api credit exhausted anthropic api 余额过低或 claude code 额度耗尽 your credit balance is too low to access the anthropic api / claude code api credit exhausted claude pro/max web subscriptions do not fund console.anthropic.com api balances; an exported anthropic_api_key overrides claude code subscription oauth; or anthropic&#x27;s 1.25x prompt cache-write surcharge burns credits below 21.74% cache hit rate. claude pro/max 网页订阅与 console api 余额完全隔离；终端残留的 anthropic_api_key 覆盖了订阅登录态；或 1.25x 缓存写入溢价在命中率低于 21.74% 时加速消耗余额。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#12</span>
+                <span class="eprov">Anthropic Claude / Claude Code</span>
+                <span class="etag">CLI / API Balance &amp; OAuth Clash</span>
+                
+              </div>
+              <code class="ekey">anthropic_credit_balance_low</code>
+            </div>
+            <h3 class="etitle">Anthropic API Credit Balance Too Low / Claude Code API Credit Exhausted</h3>
+            <p class="etitle-zh zh-only">Anthropic API 余额过低或 Claude Code 额度耗尽</p>
+            <p class="everb">Your credit balance is too low to access the Anthropic API / Claude Code API credit exhausted</p>
+            <p class="ecause"><strong>Root cause:</strong> Claude Pro/Max web subscriptions do not fund console.anthropic.com API balances; an exported ANTHROPIC_API_KEY overrides Claude Code subscription OAuth; or Anthropic&#x27;s 1.25x prompt cache-write surcharge burns credits below 21.74% cache hit rate.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>Claude Pro/Max 网页订阅与 Console API 余额完全隔离；终端残留的 ANTHROPIC_API_KEY 覆盖了订阅登录态；或 1.25x 缓存写入溢价在命中率低于 21.74% 时加速消耗余额。</p>
+            <ol class="esteps"><li>Run env | grep ANTHROPIC_API_KEY (or Remove-Item Env:ANTHROPIC_API_KEY in PowerShell) and re-run claude login if you want Claude Code to draw from your Pro/Max subscription instead of Console API.</li><li>Check console.anthropic.com/settings/billing for prepaid credit balance and verify whether low-hit (&lt;21.74%) prompt cache writes or 1.1x US inference_geo routing inflated spend.</li><li>For sustained heavy agent refactors, route interactive loops through a capped flat-rate tier (Claude Max or ChatGPT Pro 20X/50X) and keep Console API for deterministic calls.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>若希望 Claude Code 走 Pro/Max 订阅额度，先执行 env 排查并清除 ANTHROPIC_API_KEY 后重新执行 claude login。</li><li>登录 console.anthropic.com 账单页核实预付余额，并审计低命中率（&lt;21.74%）1.25x 缓存写入与 1.1x 美区推理附加费。</li><li>重度多文件 Agent 重构优先采用封顶包月池，按量 Console API 仅保留给确定性短任务调用。</li></ol>
+            <div class="ecmd"><code>env | grep -i ANTHROPIC_API_KEY</code><button type="button" class="copy-mini" data-copy="env | grep -i ANTHROPIC_API_KEY">Copy</button></div>
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-anthropic-credit-balance-too-low">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-anthropic-credit-balance-too-low">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-claude-organization-disabled" data-provider="anthropic" data-search="claude_disabled error-claude-organization-disabled anthropic anthropic claude / api org anthropic claude claude code anthropic console account / org risk &amp; billing anthropic claude account or organization has been disabled anthropic claude 账号或 api 组织已被停用 your account has been disabled / this organization has been disabled shared datacenter vpn ips or rapid multi-country hopping triggered anthropic trust &amp; safety automation, billing country/card disputes occurred, or multiple accounts shared identical browser/device fingerprints. 共享机房 vpn 或高频跨国切 ip 触发 anthropic 自动化风控、账单国冲突或拒付争议，以及同设备指纹批量创建多个账号。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#13</span>
+                <span class="eprov">Anthropic Claude / API Org</span>
+                <span class="etag">Account / Org Risk &amp; Billing</span>
+                <span class="etag etag-mcp">MCP v1.3.0</span>
+              </div>
+              <code class="ekey">claude_disabled</code>
+            </div>
+            <h3 class="etitle">Anthropic Claude Account or Organization Has Been Disabled</h3>
+            <p class="etitle-zh zh-only">Anthropic Claude 账号或 API 组织已被停用</p>
+            <p class="everb">Your account has been disabled / This organization has been disabled</p>
+            <p class="ecause"><strong>Root cause:</strong> Shared datacenter VPN IPs or rapid multi-country hopping triggered Anthropic Trust &amp; Safety automation, billing country/card disputes occurred, or multiple accounts shared identical browser/device fingerprints.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>共享机房 VPN 或高频跨国切 IP 触发 Anthropic 自动化风控、账单国冲突或拒付争议，以及同设备指纹批量创建多个账号。</p>
+            <ol class="esteps"><li>Submit a single concise appeal via Anthropic&#x27;s official support form with clear billing and legitimate engineering usage context; do not open replacement accounts on the same IP.</li><li>Pin future sessions to one stable, low-noise residential egress region in a supported country and avoid multi-user proxy exits.</li><li>Enable local TOTP 2FA and maintain clean single-account billing continuity without chargebacks or conflicting regional payment methods.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>通过 Anthropic 官方申诉通道提交一次清晰完整的账单与合规研发用途说明，切勿在同一 IP 下连续重开新号。</li><li>后续使用固定单一合规国家干净住宅出口，杜绝多人共享机房代理与频繁跨区登录。</li><li>启用本地 TOTP 两步验证并保持清晰一致的个人账单记录，避免争议拒付。</li></ol>
+            
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-claude-organization-disabled">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-claude-organization-disabled">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-claude-account-disabled" data-provider="anthropic" data-search="claude_account_disabled error-claude-account-disabled anthropic anthropic claude (consumer) claude.ai claude pro / max account / consumer auto-review claude consumer account disabled after an automatic review claude 个人账号在自动审查后被停用 your account has been disabled after an automatic review automated consumer claude.ai anti-abuse review flagged noisy shared vpn asn reputation, phone/ip geo mismatch during signup, or overlapping browser/device fingerprints across multiple consumer accounts. claude.ai 消费端自动风控模型命中高危共享 vpn asn、注册期号段与 ip 国家严重背离，或同设备指纹关联多个消费端账号。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#14</span>
+                <span class="eprov">Anthropic Claude (Consumer)</span>
+                <span class="etag">Account / Consumer Auto-Review</span>
+                
+              </div>
+              <code class="ekey">claude_account_disabled</code>
+            </div>
+            <h3 class="etitle">Claude Consumer Account Disabled After an Automatic Review</h3>
+            <p class="etitle-zh zh-only">Claude 个人账号在自动审查后被停用</p>
+            <p class="everb">Your account has been disabled after an automatic review</p>
+            <p class="ecause"><strong>Root cause:</strong> Automated consumer claude.ai anti-abuse review flagged noisy shared VPN ASN reputation, phone/IP geo mismatch during signup, or overlapping browser/device fingerprints across multiple consumer accounts.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>claude.ai 消费端自动风控模型命中高危共享 VPN ASN、注册期号段与 IP 国家严重背离，或同设备指纹关联多个消费端账号。</p>
+            <ol class="esteps"><li>Follow the official Trust &amp; Safety appeal link in the suspension email once with accurate identity and usage context (duplicate tickets delay review).</li><li>Do not reuse the flagged browser profile, cookies, or shared datacenter exit IP while waiting for the appeal outcome.</li><li>If you need immediate coding continuity while awaiting review, keep workflows portable across Codex CLI / OpenAI Pro or Gemini CLI.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>仅通过停用邮件中的官方申诉链接提交一次准确申诉，重复建单反而拉长人工复核队列。</li><li>等待复核期间不要在同一受损浏览器配置或共享机房 IP 下反复尝试注册新号。</li><li>需要不中断研发交付时，可将编码流暂时切换至 Codex CLI 或 Gemini 等独立工作流。</li></ol>
+            
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-claude-account-disabled">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-claude-account-disabled">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-claude-phone-not-supported" data-provider="anthropic" data-search="claude_phone_not_supported error-claude-phone-not-supported anthropic anthropic claude anthropic claude anthropic console auth / carrier hlr claude phone number not supported / voip number cannot be used claude 注册报错：手机号不受支持或禁止 voip 号码 phone number not supported / voip number cannot be used anthropic rejects voip ranges (google voice, twilio, textnow), data-only travel esims, unsupported carrier countries, and phone numbers whose country conflicts with the registration session ip. anthropic 拒收 voip 虚拟运营商号段、纯流量旅行 esim、未开放地区号段以及与注册会话 ip 国家冲突的手机号。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#15</span>
+                <span class="eprov">Anthropic Claude</span>
+                <span class="etag">Auth / Carrier HLR</span>
+                
+              </div>
+              <code class="ekey">claude_phone_not_supported</code>
+            </div>
+            <h3 class="etitle">Claude Phone Number Not Supported / VoIP Number Cannot Be Used</h3>
+            <p class="etitle-zh zh-only">Claude 注册报错：手机号不受支持或禁止 VoIP 号码</p>
+            <p class="everb">Phone number not supported / VoIP number cannot be used</p>
+            <p class="ecause"><strong>Root cause:</strong> Anthropic rejects VoIP ranges (Google Voice, Twilio, TextNow), data-only travel eSIMs, unsupported carrier countries, and phone numbers whose country conflicts with the registration session IP.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>Anthropic 拒收 VoIP 虚拟运营商号段、纯流量旅行 eSIM、未开放地区号段以及与注册会话 IP 国家冲突的手机号。</p>
+            <ol class="esteps"><li>Verify your target country is on Anthropic&#x27;s supported regions list via https://suzhe.ai/en/ai-region-checker before attempting SMS signup.</li><li>Use a standard physical mobile carrier SIM with native SMS capability (not VoIP or virtual inbox) aligned with your clean residential session region.</li><li>Wait 24 hours after repeated SMS rejections so temporary anti-abuse throttling clears before retrying.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>注册前先通过 suzhe.ai/ai-region-checker 确认所在国家与号段处于 Anthropic 官方支持名单。</li><li>使用具备原生短信能力的实体移动运营商手机卡（非 VoIP 或纯数据 eSIM），并与当前干净网络地区一致。</li><li>多次拒收后静置满 24 小时待风控冷却结束再重新验证。</li></ol>
+            
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-claude-phone-not-supported">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-claude-phone-not-supported">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-gemini-veo3-credits-unavailable" data-provider="google" data-search="gemini_veo3_credits_unavailable error-gemini-veo3-credits-unavailable google google gemini / veo 3 / flow ai google ai ultra google flow ai veo 3 quota / plan tier &amp; rollout veo 3 / flow ai credits unavailable in region or current plan veo 3 / flow ai 视频积分在当前地区或套餐不可用 veo 3 / flow ai credits are not available in your region or current plan / flow ai video generation unavailable the account is on google ai pro (1,000 monthly credits / restricted veo access) rather than google ai ultra (45,000 flow ai credits), sits outside flow ai&#x27;s supported rollout regions, or belongs to a managed workspace/family group. 账号仍处于 google ai pro（额度受限）而非包含 45,000 月度积分的 google ai ultra、位于 flow ai 未开放地区，或受限于 workspace / 家庭组托管策略。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#16</span>
+                <span class="eprov">Google Gemini / Veo 3 / Flow AI</span>
+                <span class="etag">Quota / Plan Tier &amp; Rollout</span>
+                
+              </div>
+              <code class="ekey">gemini_veo3_credits_unavailable</code>
+            </div>
+            <h3 class="etitle">Veo 3 / Flow AI Credits Unavailable in Region or Current Plan</h3>
+            <p class="etitle-zh zh-only">Veo 3 / Flow AI 视频积分在当前地区或套餐不可用</p>
+            <p class="everb">Veo 3 / Flow AI credits are not available in your region or current plan / Flow AI video generation unavailable</p>
+            <p class="ecause"><strong>Root cause:</strong> The account is on Google AI Pro (1,000 monthly credits / restricted Veo access) rather than Google AI Ultra (45,000 Flow AI credits), sits outside Flow AI&#x27;s supported rollout regions, or belongs to a managed Workspace/Family group.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>账号仍处于 Google AI Pro（额度受限）而非包含 45,000 月度积分的 Google AI Ultra、位于 Flow AI 未开放地区，或受限于 Workspace / 家庭组托管策略。</p>
+            <ol class="esteps"><li>Confirm your active plan tier in one.google.com: 45,000 monthly Flow AI / Veo 3 video credits require Google AI Ultra rather than standard Google AI Pro.</li><li>Verify that your Google Payments profile, Play Store country, and clean session IP all align to a Flow AI supported region (e.g., US) on a personal 18+ Gmail account.</li><li>Separate video generation from managed Workspace domains or conflicting family groups, and test in a single-account incognito session.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>在 one.google.com 核对当前订阅档位：45,000 月度 Flow AI / Veo 3 积分属于 Google AI Ultra 权益，而非标准 AI Pro。</li><li>确保个人 18+ Gmail 的 Google Payments 国家、Play 地区与干净出口 IP 均处于 Flow AI 支持区（如美区）。</li><li>脱离 Workspace 组织域或冲突家庭组，使用独立纯净无痕窗口单号登录核验积分状态。</li></ol>
+            
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-gemini-veo3-credits-unavailable">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-gemini-veo3-credits-unavailable">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-gemini-not-eligible" data-provider="google" data-search="gemini_not_eligible error-gemini-not-eligible google google gemini / google one google gemini google one antigravity account / eligibility &amp; policy this account isn&#x27;t eligible for google ai pro / ultra google 账号不符合 google ai pro / ultra 开通资格 this account isn&#x27;t eligible for google ai pro / ultra the account is a managed google workspace/school domain without consumer ai add-ons enabled, holds multiple conflicting pay.google.com regional profiles, lacks 18+ age verification, or is bound to an active family group. 账号属 workspace 企业/学校域受策略限制、pay.google.com 存在多份跨区付款资料、未满 18 岁认证或已挂靠冲突家庭组。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#17</span>
+                <span class="eprov">Google Gemini / Google One</span>
+                <span class="etag">Account / Eligibility &amp; Policy</span>
+                <span class="etag etag-mcp">MCP v1.3.0</span>
+              </div>
+              <code class="ekey">gemini_not_eligible</code>
+            </div>
+            <h3 class="etitle">This Account Isn&#x27;t Eligible for Google AI Pro / Ultra</h3>
+            <p class="etitle-zh zh-only">Google 账号不符合 Google AI Pro / Ultra 开通资格</p>
+            <p class="everb">This account isn&#x27;t eligible for Google AI Pro / Ultra</p>
+            <p class="ecause"><strong>Root cause:</strong> The account is a managed Google Workspace/school domain without consumer AI add-ons enabled, holds multiple conflicting pay.google.com regional profiles, lacks 18+ age verification, or is bound to an active family group.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>账号属 Workspace 企业/学校域受策略限制、pay.google.com 存在多份跨区付款资料、未满 18 岁认证或已挂靠冲突家庭组。</p>
+            <ol class="esteps"><li>Switch to a personal @gmail.com account with verified 18+ birthday metadata and no conflicting family-group membership at families.google.com.</li><li>Open pay.google.com &gt; Settings and close stale payment profiles from unsupported countries so only one valid regional profile remains.</li><li>Sign in with that single Gmail inside a clean incognito window on a matching supported IP region and re-check eligibility.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>改用已通过 18 岁年龄校验的纯个人 @gmail.com，并到 families.google.com 确认未挂靠冲突家庭组。</li><li>登录 pay.google.com 设置页关闭过期旧国付款资料，仅保留单一合规支持区资料。</li><li>在干净无痕窗口仅登录该单一账号且网络区域一致后重新检测资格。</li></ol>
+            
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-gemini-not-eligible">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-gemini-not-eligible">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-gemini-account-not-supported" data-provider="google" data-search="gemini_account_not_supported error-gemini-account-not-supported google google gemini / accounts google gemini google workspace google one account / workspace &amp; age gate google ai pro is not available for your account google ai pro 对当前账号不可用 google ai pro is not available for your account / google account not eligible account type is ineligible for consumer google one ai tiers—such as family link supervised accounts, brand accounts, google workspace domains lacking admin console enablement, or accounts failing google&#x27;s age assurance check. 账号类型不支持消费级 google one ai 档位：包括 family link 监管账号、品牌账号、管理员未放行的 workspace 域或未完成成年年龄校验。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#18</span>
+                <span class="eprov">Google Gemini / Accounts</span>
+                <span class="etag">Account / Workspace &amp; Age Gate</span>
+                
+              </div>
+              <code class="ekey">gemini_account_not_supported</code>
+            </div>
+            <h3 class="etitle">Google AI Pro Is Not Available for Your Account</h3>
+            <p class="etitle-zh zh-only">Google AI Pro 对当前账号不可用</p>
+            <p class="everb">Google AI Pro is not available for your account / Google account not eligible</p>
+            <p class="ecause"><strong>Root cause:</strong> Account type is ineligible for consumer Google One AI tiers—such as Family Link supervised accounts, Brand accounts, Google Workspace domains lacking Admin console enablement, or accounts failing Google&#x27;s age assurance check.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>账号类型不支持消费级 Google One AI 档位：包括 Family Link 监管账号、品牌账号、管理员未放行的 Workspace 域或未完成成年年龄校验。</p>
+            <ol class="esteps"><li>Check myaccount.google.com &gt; Personal Info to confirm the account is an unsupervised standard consumer Gmail verified as 18+.</li><li>For Google Workspace domains, ask the Workspace Admin to enable Gemini for Workspace separately rather than purchasing consumer Google AI Pro.</li><li>Sign out of secondary Google profiles in the same browser session so Google One does not default to an ineligible Brand or Workspace identity.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>访问 myaccount.google.com 个人信息页确认账号为不受监管的普通成年个人 Gmail。</li><li>若属 Google Workspace 企业/组织域，需由管理员在后台启用 Workspace Gemini，而非购买消费级 AI Pro。</li><li>退出同浏览器中混登的多个 Google 账号，防止 Google One 默认命中不合规的副账号。</li></ol>
+            
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-gemini-account-not-supported">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-gemini-account-not-supported">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-google-payments-region" data-provider="google" data-search="google_region_lock error-google-payments-region google google play / google payments google play google one google ai pro / ultra billing / payments profile lock google play / one: check that you have the correct country google 付款资料国家锁：请检查所属国家是否正确 couldn&#x27;t complete your purchase. check that you have the correct country in your play account google payments profile is locked to a legacy country, multiple country profiles conflict under pay.google.com, the account is inside play&#x27;s 365-day country change lock, or a gift card currency mismatches the session country. google payments 付款资料锁定在旧国家、pay.google.com 存在多份跨国资料冲突、处于 play 365 天切区冷却锁或礼品卡区服不一致。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#19</span>
+                <span class="eprov">Google Play / Google Payments</span>
+                <span class="etag">Billing / Payments Profile Lock</span>
+                <span class="etag etag-mcp">MCP v1.3.0</span>
+              </div>
+              <code class="ekey">google_region_lock</code>
+            </div>
+            <h3 class="etitle">Google Play / One: Check That You Have the Correct Country</h3>
+            <p class="etitle-zh zh-only">Google 付款资料国家锁：请检查所属国家是否正确</p>
+            <p class="everb">Couldn&#x27;t complete your purchase. Check that you have the correct country in your Play account</p>
+            <p class="ecause"><strong>Root cause:</strong> Google Payments profile is locked to a legacy country, multiple country profiles conflict under pay.google.com, the account is inside Play&#x27;s 365-day country change lock, or a gift card currency mismatches the session country.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>Google Payments 付款资料锁定在旧国家、pay.google.com 存在多份跨国资料冲突、处于 Play 365 天切区冷却锁或礼品卡区服不一致。</p>
+            <ol class="esteps"><li>Audit pay.google.com &gt; Settings and close unused legacy country payment profiles so Play resolves a single unambiguous country.</li><li>Verify Play Store country, payment method issuing country, and clean network region match 100% before retrying checkout.</li><li>If the account is locked inside Google Play&#x27;s 12-month country cooldown, avoid redeeming region-locked gift cards and use a clean regional account or supported billing channel.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>打开 pay.google.com 设置核查并关闭闲置旧国付款资料，确保结算时仅解析出唯一国家。</li><li>重试前保证 Play 商店国家、支付方式归属国与当前干净出口地区三者完全一致。</li><li>若账号已处于 Play 12 个月锁区冷却，切勿强行核销外区礼品卡，应使用合规独立账号或支持渠道。</li></ol>
+            
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-google-payments-region">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-google-payments-region">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-gemini-family-group-country" data-provider="google" data-search="gemini_family_group_country error-gemini-family-group-country google google family group / one google family group google one google ai pro account / family group 12-month lock google family group: not in the same country as inviter google 家庭组报错：与邀请人不在同一国家 can&#x27;t join family group. it looks like you&#x27;re not in the same country as the person who invited you invitee&#x27;s google play country or primary pay.google.com profile differs from the family manager&#x27;s country, a hidden secondary profile overrides country resolution, or the invitee switched family groups within the past 12 months. 受邀人的 play 国家或主 google payments 资料与家庭组管理员不一致、存在隐藏旧区资料冲突，或近 12 个月内已更换过一次家庭组。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#20</span>
+                <span class="eprov">Google Family Group / One</span>
+                <span class="etag">Account / Family Group 12-Month Lock</span>
+                
+              </div>
+              <code class="ekey">gemini_family_group_country</code>
+            </div>
+            <h3 class="etitle">Google Family Group: Not in the Same Country as Inviter</h3>
+            <p class="etitle-zh zh-only">Google 家庭组报错：与邀请人不在同一国家</p>
+            <p class="everb">Can&#x27;t join family group. It looks like you&#x27;re not in the same country as the person who invited you</p>
+            <p class="ecause"><strong>Root cause:</strong> Invitee&#x27;s Google Play country or primary pay.google.com profile differs from the Family Manager&#x27;s country, a hidden secondary profile overrides country resolution, or the invitee switched family groups within the past 12 months.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>受邀人的 Play 国家或主 Google Payments 资料与家庭组管理员不一致、存在隐藏旧区资料冲突，或近 12 个月内已更换过一次家庭组。</p>
+            <ol class="esteps"><li>Have both Family Manager and invitee check pay.google.com &gt; Settings to ensure identical single-country payment profiles with no leftover legacy profiles.</li><li>Confirm the invitee has not left or joined another Google Family Group within the last 12 months (Google enforces a strict annual switch cap).</li><li>Cancel any conflicting standalone Google One subscription on the invitee account first, or choose an independent solo plan to avoid family-lock risk.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>管理员与受邀人双方均打开 pay.google.com 设置，核对仅保留同一国家的单一付款资料并清理旧国残余资料。</li><li>确认受邀人过去 12 个月内未更换过 Google 家庭组（官方严格限制每年仅可变更一次）。</li><li>若受邀号已有冲突的独立 Google One 订阅需先处理，或直接选用独立个人账号避免家庭组连带锁区。</li></ol>
+            
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-gemini-family-group-country">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-gemini-family-group-country">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-x-premium-grok-payment-declined" data-provider="xai" data-search="x_premium_grok_declined error-x-premium-grok-payment-declined xai xai grok / x premium xai grok x premium stripe billing / stripe &amp; x checkout x premium / supergrok payment declined or stripe verification failed x premium / supergrok 支付被拒或 stripe 验证失败 your payment was declined / stripe verification failed on x.com or grok.com x and xai stripe checkouts enforce strict bin/ip geo consistency, 3ds2 challenge completion, and recurring saas mcc approval—causing cross-border debit cards and noisy vpn checkouts to fail immediately. x 与 grok.com 的 stripe 结账严格校验 bin 与 ip 地区一致性、3ds2 验证与跨境周期扣款权限，普通跨境借记卡或高噪声节点极易被拒。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#21</span>
+                <span class="eprov">xAI Grok / X Premium</span>
+                <span class="etag">Billing / Stripe &amp; X Checkout</span>
+                
+              </div>
+              <code class="ekey">x_premium_grok_declined</code>
+            </div>
+            <h3 class="etitle">X Premium / SuperGrok Payment Declined or Stripe Verification Failed</h3>
+            <p class="etitle-zh zh-only">X Premium / SuperGrok 支付被拒或 Stripe 验证失败</p>
+            <p class="everb">Your payment was declined / Stripe verification failed on x.com or grok.com</p>
+            <p class="ecause"><strong>Root cause:</strong> X and xAI Stripe checkouts enforce strict BIN/IP geo consistency, 3DS2 challenge completion, and recurring SaaS MCC approval—causing cross-border debit cards and noisy VPN checkouts to fail immediately.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>X 与 grok.com 的 Stripe 结账严格校验 BIN 与 IP 地区一致性、3DS2 验证与跨境周期扣款权限，普通跨境借记卡或高噪声节点极易被拒。</p>
+            <ol class="esteps"><li>Stop retrying after 2 failed X/grok.com card attempts and wait 24 hours so Stripe Radar does not impose a multi-day block on your X handle.</li><li>Align billing postal code and country with your card issuer, disable browser content blockers during 3DS2, and use a clean residential IP.</li><li>If your bank blocks X/xAI recurring Stripe charges, use official App Store/Google Play billing or a compliant Grok redemption key path.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>在 x.com 或 grok.com 连续失败 2 次后立刻停试 24 小时，避免 Stripe 对该 X 账号触发长周期风控锁。</li><li>保证账单国与邮编同发卡行一致、关闭浏览器拦截插件完成 3DS2 验证，并使用干净住宅网络。</li><li>若发卡行拦截 X/xAI 周期扣款，改用正规应用商店内购或合规 Grok 兑换激活路径。</li></ol>
+            
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-x-premium-grok-payment-declined">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-x-premium-grok-payment-declined">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-grok-supergrok-upgrade-failed" data-provider="xai" data-search="grok_supergrok_upgrade_failed error-grok-supergrok-upgrade-failed xai xai supergrok / x premium+ xai grok x premium+ apple iap google play platform / iap &amp; oauth conflict unable to complete supergrok / x premium+ upgrade (subscription conflict) supergrok / x premium+ 升级失败与跨端订阅冲突 unable to complete supergrok / x premium+ upgrade / subscription conflict on x an active x premium subscription billed through apple app store or google play conflicts with web stripe upgrade checkout, or x.com and grok.com are signed into different oauth identities. 账号已通过 apple app store 或 google play 存在有效 x 订阅导致网页端 stripe 升级冲突，或 x.com 与 grok.com 绑定了不同 oauth 账号。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#22</span>
+                <span class="eprov">xAI SuperGrok / X Premium+</span>
+                <span class="etag">Platform / IAP &amp; OAuth Conflict</span>
+                
+              </div>
+              <code class="ekey">grok_supergrok_upgrade_failed</code>
+            </div>
+            <h3 class="etitle">Unable to Complete SuperGrok / X Premium+ Upgrade (Subscription Conflict)</h3>
+            <p class="etitle-zh zh-only">SuperGrok / X Premium+ 升级失败与跨端订阅冲突</p>
+            <p class="everb">Unable to complete SuperGrok / X Premium+ upgrade / Subscription conflict on X</p>
+            <p class="ecause"><strong>Root cause:</strong> An active X Premium subscription billed through Apple App Store or Google Play conflicts with web Stripe upgrade checkout, or x.com and grok.com are signed into different OAuth identities.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>账号已通过 Apple App Store 或 Google Play 存在有效 X 订阅导致网页端 Stripe 升级冲突，或 x.com 与 grok.com 绑定了不同 OAuth 账号。</p>
+            <ol class="esteps"><li>Check X Settings &gt; Premium &gt; Manage Subscription to see whether billing is locked to Apple IAP, Google Play, or Web Stripe—upgrades must happen on the same billing rail.</li><li>Confirm grok.com is linked to the exact same X handle (not an independent email-only xAI login) before attempting tier changes.</li><li>If moving from mobile IAP to web SuperGrok/Grok Ultra, let the current mobile billing cycle expire cleanly first to prevent double-billing conflicts.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>进入 X 订阅管理确认当前计费归属（Apple IAP / Google Play / Web Stripe），升级必须在原计费渠道操作。</li><li>核实 grok.com 登录绑定的是同一 X 账号，避免与独立邮箱登录的 xAI 账号错配。</li><li>需从移动内购切换至网页端 SuperGrok / Ultra 时，先等待移动订阅周期自然到期后再开通防冲突。</li></ol>
+            
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-grok-supergrok-upgrade-failed">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-grok-supergrok-upgrade-failed">中文排障指南 ↗</a>
+            </div>
+          </article>
+          <article class="ecard" id="error-cursor-too-many-free-trials" data-provider="cursor" data-search="cursor_trial_limit error-cursor-too-many-free-trials cursor cursor ide cursor ide device / trial telemetry limit cursor: too many free trial accounts used on this machine cursor 报错：本机已使用过多免费试用账号 too many free trial accounts used on this machine cursor bound multiple free-trial logins to the same os device telemetry id, a shared office/lab/ci vm image reused machine identifiers, or a stale cached free-tier token persisted after upgrading. 同一台设备的系统遥测 id 关联过多个免费试用账号、共享机房/镜像复用标识，或升级后本地仍残留旧免费会话缓存。">
+            <div class="ehead">
+              <div class="emeta">
+                <span class="enum">#23</span>
+                <span class="eprov">Cursor IDE</span>
+                <span class="etag">Device / Trial Telemetry Limit</span>
+                <span class="etag etag-mcp">MCP v1.3.0</span>
+              </div>
+              <code class="ekey">cursor_trial_limit</code>
+            </div>
+            <h3 class="etitle">Cursor: Too Many Free Trial Accounts Used on This Machine</h3>
+            <p class="etitle-zh zh-only">Cursor 报错：本机已使用过多免费试用账号</p>
+            <p class="everb">Too many free trial accounts used on this machine</p>
+            <p class="ecause"><strong>Root cause:</strong> Cursor bound multiple free-trial logins to the same OS device telemetry ID, a shared office/lab/CI VM image reused machine identifiers, or a stale cached free-tier token persisted after upgrading.</p>
+            <p class="ecause ecause-zh zh-only"><strong>根因：</strong>同一台设备的系统遥测 ID 关联过多个免费试用账号、共享机房/镜像复用标识，或升级后本地仍残留旧免费会话缓存。</p>
+            <ol class="esteps"><li>Sign out cleanly in Cursor Settings, restart the IDE, and sign in with a single active paid Cursor Pro/Business account rather than rotating trial emails.</li><li>If you already paid for Pro on the same account, refresh authentication from cursor.com/dashboard and verify the active subscription email matches the IDE session.</li><li>Compare monthly IDE + agent economics across Cursor Pro, Codex CLI, Claude Code, and Grok Build via https://suzhe.ai/en/cursor-vs-windsurf-vs-copilot.</li></ol>
+            <ol class="esteps esteps-zh zh-only"><li>在 Cursor 设置中彻底退出登录并重启 IDE，改用单一有效付费 Pro/Business 账号，停止轮换试用邮箱。</li><li>若已开通 Pro 仍触发提示，前往 cursor.com 后台核对订阅邮箱并刷新本地登录授权缓存。</li><li>按团队日均编码量横向评估 Cursor Pro、Codex CLI、Claude Code 与 Grok Build 混合方案。</li></ol>
+            
+            <div class="efoot">
+              <a class="elink-pri" href="https://suzhe.ai/en/error-cursor-too-many-free-trials">English Deep Guide ↗</a>
+              <a class="elink-sec" href="https://suzhe.ai/error-cursor-too-many-free-trials">中文排障指南 ↗</a>
+            </div>
+          </article>
+        </div>
+        <div class="empty-box" id="emptyBox">
+          <p style="margin:0 0 14px">No matching error code in the current filter. Reset filters or run the live interactive tree on <a href="https://suzhe.ai/en/ai-payment-fixer">suzhe.ai/en/ai-payment-fixer</a>.</p>
+          <button type="button" class="btn btn-ghost" id="resetBtn">Reset Search &amp; Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="diagnostics">
+      <div class="wrap">
+        <h2>4 Safe Triage Rules &amp; Remote MCP v1.3.0 CLI Diagnostics</h2>
+        <p class="sub">Isolate platform incidents and shell environment overrides before touching billing settings or retrying verification.</p>
+        <div class="rules-grid">
+          <div class="rcard"><strong>1. Pause 24h After 2–3 Declines</strong><p>Stripe Radar, X Checkout, and SMS HLR endpoints apply velocity locks when hammered repeatedly.</p></div>
+          <div class="rcard"><strong>2. Audit Shell API Keys First</strong><p>Exported OPENAI_API_KEY or ANTHROPIC_API_KEY variables override Plus, Pro, and Max OAuth pools.</p></div>
+          <div class="rcard"><strong>3. Check Global Outages First</strong><p>Query suzhe.ai/ai-status.json before debugging local TLS, DNS, or browser cookies.</p></div>
+          <div class="rcard"><strong>4. Protect Primary Account Continuity</strong><p>Never hand over account passwords or join multi-user shared accounts; keep history and Projects intact.</p></div>
+        </div>
+        <div class="mcp-panel">
+          <div class="mcp-bar">
+            <div class="mcp-meta">
+              <span class="mcp-tag">Remote Streamable HTTP MCP · v1.3.0</span>
+              <code class="mcp-url">https://suzhe.ai/mcp</code>
+            </div>
+            <button type="button" class="btn-sm" id="copyMcpUrl">Copy MCP URL</button>
+          </div>
+          <div class="mcp-grid">
+            <div class="code-card">
+              <div class="code-head"><span>JSON-RPC 2.0 Error Triage via Remote MCP</span><button type="button" class="btn-sm btn-sm-dark" id="copyCurlMcp">Copy curl</button></div>
+              <pre id="curlMcpCode">curl -fsSL -X POST https://suzhe.ai/mcp   -H "Content-Type: application/json"   -H "Accept: application/json, text/event-stream"   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"diagnose_ai_payment_error","arguments":{"error_type":"codex_429"}}}'</pre>
+            </div>
+            <div class="code-card">
+              <div class="code-head"><span>Query CC BY 4.0 Registry &amp; Shell Env Overrides</span><button type="button" class="btn-sm btn-sm-dark" id="copyCliAudit">Copy CLI</button></div>
+              <pre id="cliAuditCode">env | grep -iE "OPENAI_API_KEY|ANTHROPIC_API_KEY"
+curl -fsSL https://suzhe-ai.github.io/ai-error-codes-reference/errors-2026.json | jq '.errors[] | {id, provider, slug}'</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="ecosystem">
+      <div class="wrap">
+        <h2>Open JSON Registry &amp; Verified 5-Property Research Mesh</h2>
+        <p class="sub">Cite freely under CC BY 4.0 or connect any coding agent directly to the open benchmarks, documentation, and live JSON feeds.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="copyCiteBtn">Copy Markdown Citation</button>
+          <a class="btn btn-ghost" href="./errors-2026.json">Raw errors-2026.json</a>
+          <a class="btn btn-ghost" href="https://github.com/suzhe-ai/ai-error-codes-reference">GitHub Repository ↗</a>
+          <a class="btn btn-ghost" href="https://registry.modelcontextprotocol.io/v0/servers?search=suzhe">Official MCP Registry ↗</a>
+        </div>
+        <div class="mesh-grid">
+          <div class="mcard">
+            <strong>Main Portal — suzhe.ai</strong>
+            <p>Canonical 5-language interactive fixers, 2026 API pricing matrix, AI plan finder, and 15-minute endpoint status radar.</p>
+            <a href="https://suzhe.ai/en/ai-payment-fixer">Open suzhe.ai Tools ↗</a>
+          </div>
+          <div class="mcard">
+            <strong>ReadTheDocs (DR 93)</strong>
+            <p>Full technical specifications for Remote MCP v1.3.0, ChatGPT Pro 50X break-even math, and live JSON schemas.</p>
+            <a href="https://suzhe-ai-docs.readthedocs.io/en/latest/">Read Documentation ↗</a>
+          </div>
+          <div class="mcard">
+            <strong>Satellite #1 — Dev Setup Guide</strong>
+            <p>Clean setup &amp; troubleshooting handbooks for ChatGPT, Codex CLI, Gemini, and Stripe checkout environments.</p>
+            <a href="https://suzhe-ai.github.io/ai-dev-setup-guide/">Visit Dev Setup Guide ↗</a>
+          </div>
+          <div class="mcard">
+            <strong>Satellite #2 — Open AI Pricing Index</strong>
+            <p>CC BY 4.0 JSON/CSV subscription vs. raw API break-even benchmark with live 15-minute latency telemetry.</p>
+            <a href="https://suzhe-ai.github.io/ai-pricing-index/">Visit Pricing Index ↗</a>
+          </div>
+          <div class="mcard">
+            <strong>Satellite #3 — 中文计费与排障中心</strong>
+            <p>Chinese-language 2026 subscription vs. API math, Pro 50X estimator, and Stripe/Google payment guides.</p>
+            <a href="https://suzhe-ai.github.io/ai-subscription-billing-guide/">访问中文计费中心 ↗</a>
+          </div>
+          <div class="mcard">
+            <strong>Open-Source MIT MCP &amp; Python SDK</strong>
+            <p>Zero-dependency stdio MCP server (ai-pricing-mcp) and Python CLI/SDK (suzhe-ai-pricing) for automated cost &amp; error queries.</p>
+            <a href="https://github.com/suzhe-ai/ai-pricing-mcp">View GitHub Packages ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-links">
+        <a href="https://github.com/suzhe-ai/ai-error-codes-reference">GitHub Source</a>
+        <a href="./errors-2026.json">errors-2026.json</a>
+        <a href="./llms.txt">llms.txt</a>
+        <a href="./sitemap.xml">sitemap.xml</a>
+        <a href="https://suzhe.ai/mcp">Remote MCP v1.3.0</a>
+        <a href="https://suzhe-ai-docs.readthedocs.io/en/latest/">ReadTheDocs</a>
+        <a href="https://suzhe-ai.github.io/ai-dev-setup-guide/">Dev Setup Guide</a>
+        <a href="https://suzhe-ai.github.io/ai-pricing-index/">Open Pricing Index</a>
+        <a href="https://suzhe-ai.github.io/ai-subscription-billing-guide/">中文计费中心</a>
+        <a href="https://suzhe.ai/en/ai-payment-fixer">1-Sec Payment Fixer</a>
+        <a href="https://suzhe.ai/en/ai-api-pricing">2026 API Pricing</a>
+        <a href="https://suzhe.ai/en/ai-plan-finder">AI Plan Finder</a>
+        <a href="https://suzhe.ai/en/ai-status">Live Status Radar</a>
+      </div>
+      <p>Dataset licensed under CC BY 4.0; code and UI licensed under MIT. Independent open reference; all product trademarks belong to their respective owners.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var curProv="all";
+      var search=document.getElementById("errSearch");
+      var cards=Array.prototype.slice.call(document.querySelectorAll("#errMatrix .ecard"));
+      var countMeta=document.getElementById("countMeta");
+      var emptyBox=document.getElementById("emptyBox");
+
+      function applyFilter(){
+        var q=(search&&search.value?search.value:"").trim().toLowerCase();
+        var shown=0;
+        cards.forEach(function(card){
+          var p=card.getAttribute("data-provider");
+          var hay=card.getAttribute("data-search")||"";
+          var ok=(curProv==="all"||p===curProv)&&(!q||hay.indexOf(q)!==-1);
+          card.style.display=ok?"":"none";
+          if(ok)shown++;
+        });
+        if(countMeta)countMeta.textContent="Showing "+shown+" / "+cards.length+" codes";
+        if(emptyBox)emptyBox.classList.toggle("is-show",shown===0);
+      }
+
+      document.querySelectorAll(".chip").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          document.querySelectorAll(".chip").forEach(function(b){b.classList.remove("is-on");});
+          btn.classList.add("is-on");
+          curProv=btn.getAttribute("data-prov")||"all";
+          applyFilter();
+        });
+      });
+
+      if(search)search.addEventListener("input",applyFilter);
+
+      var resetBtn=document.getElementById("resetBtn");
+      if(resetBtn){
+        resetBtn.addEventListener("click",function(){
+          if(search)search.value="";
+          curProv="all";
+          document.querySelectorAll(".chip").forEach(function(b){
+            b.classList.toggle("is-on",b.getAttribute("data-prov")==="all");
+          });
+          applyFilter();
+        });
+      }
+
+      document.querySelectorAll(".lang-btn").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          document.querySelectorAll(".lang-btn").forEach(function(b){b.classList.remove("is-on");});
+          btn.classList.add("is-on");
+          document.body.classList.toggle("show-zh",btn.getAttribute("data-mode")==="bi");
+        });
+      });
+
+      function copyText(txt,btn,doneLabel){
+        if(!navigator.clipboard||!navigator.clipboard.writeText)return;
+        navigator.clipboard.writeText(txt).then(function(){
+          var old=btn.textContent;
+          btn.textContent=doneLabel;
+          setTimeout(function(){btn.textContent=old;},1600);
+        }).catch(function(){});
+      }
+
+      document.querySelectorAll(".copy-mini").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          copyText(btn.getAttribute("data-copy")||"",btn,"Copied");
+        });
+      });
+
+      function bindCopy(id,fn,label){
+        var el=document.getElementById(id);
+        if(!el)return;
+        el.addEventListener("click",function(){copyText(fn(),el,label);});
+      }
+      bindCopy("copyMcpUrl",function(){return "https://suzhe.ai/mcp";},"Copied");
+      bindCopy("copyCurlMcp",function(){var n=document.getElementById("curlMcpCode");return n?n.textContent:"";},"Copied");
+      bindCopy("copyCliAudit",function(){var n=document.getElementById("cliAuditCode");return n?n.textContent:"";},"Copied");
+      bindCopy("copyCiteBtn",function(){return "Source: Global AI Error Codes Reference (23 Verified Dec 2026 Codes, CC BY 4.0) — https://suzhe-ai.github.io/ai-error-codes-reference/ · JSON: https://suzhe-ai.github.io/ai-error-codes-reference/errors-2026.json · Remote MCP v1.3.0: https://suzhe.ai/mcp · Canonical Guides: https://suzhe.ai/en/ai-payment-fixer";},"Citation Copied");
+    })();
+  </script>
+</body>
+</html>

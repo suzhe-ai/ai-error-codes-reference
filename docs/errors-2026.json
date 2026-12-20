@@ -1,0 +1,795 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_version": "2026.12.20",
+  "title": "Global AI Billing, Region, Auth & CLI Error Codes Reference (Dec 2026)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "code_license": "MIT",
+  "updated_at": "2026-12-20",
+  "count": 23,
+  "providers": {
+    "openai": 8,
+    "stripe": 3,
+    "anthropic": 4,
+    "google": 5,
+    "xai": 2,
+    "cursor": 1
+  },
+  "canonical_site": "https://suzhe-ai.github.io/ai-error-codes-reference/",
+  "repository": "https://github.com/suzhe-ai/ai-error-codes-reference",
+  "mcp_endpoint": "https://suzhe.ai/mcp",
+  "mcp_version": "1.3.0",
+  "sister_properties": {
+    "main_portal": "https://suzhe.ai",
+    "payment_fixer": "https://suzhe.ai/en/ai-payment-fixer",
+    "region_checker": "https://suzhe.ai/en/ai-region-checker",
+    "status_radar": "https://suzhe.ai/en/ai-status",
+    "status_json": "https://suzhe.ai/ai-status.json",
+    "api_pricing": "https://suzhe.ai/en/ai-api-pricing",
+    "plan_finder": "https://suzhe.ai/en/ai-plan-finder",
+    "remote_mcp_v1_3_0": "https://suzhe.ai/mcp",
+    "mcp_registry": "https://registry.modelcontextprotocol.io/v0/servers?search=suzhe",
+    "mcp_repo": "https://github.com/suzhe-ai/ai-pricing-mcp",
+    "python_sdk": "https://github.com/suzhe-ai/suzhe-ai-pricing",
+    "readthedocs_dr93": "https://suzhe-ai-docs.readthedocs.io/en/latest/",
+    "satellite_1_dev_setup": "https://suzhe-ai.github.io/ai-dev-setup-guide/",
+    "satellite_2_pricing_index": "https://suzhe-ai.github.io/ai-pricing-index/",
+    "satellite_3_zh_billing": "https://suzhe-ai.github.io/ai-subscription-billing-guide/",
+    "satellite_4_error_codes": "https://suzhe-ai.github.io/ai-error-codes-reference/"
+  },
+  "errors": [
+    {
+      "index": 1,
+      "id": "openai_1020",
+      "mcp_direct_code": false,
+      "slug": "error-openai-access-denied-1020",
+      "provider": "openai",
+      "provider_label": "OpenAI / ChatGPT",
+      "platforms": [
+        "OpenAI",
+        "ChatGPT",
+        "Cloudflare WAF"
+      ],
+      "layer": "Edge / Cloudflare WAF",
+      "severity": "High",
+      "title_en": "Cloudflare Error 1020 Access Denied on chatgpt.com",
+      "title_zh": "ChatGPT 触发 Cloudflare Error 1020 访问被拒绝",
+      "verbatim_message": "Error 1020 Access denied / You do not have access to chatgpt.com",
+      "root_cause": "Cloudflare Firewall Rules blocked the egress ASN, datacenter IP reputation range, mismatched IPv6/WebRTC exit, or anomalous browser TLS/JA4 fingerprint before traffic reached OpenAI.",
+      "root_cause_zh": "Cloudflare 防火墙策略拦截了高噪声机房 ASN/IP 段、IPv6/WebRTC 出口泄漏或异常浏览器 TLS/JA4 指纹。",
+      "safe_fix_steps": [
+        "Record the Cloudflare Ray ID at the bottom of the block screen and check https://suzhe.ai/ai-status.json to confirm no global edge incident.",
+        "Switch from shared datacenter VPN ranges to a clean, single-region residential IP and disable IPv6/WebRTC leaks in browser settings.",
+        "Test in a fresh browser profile without script-injecting or header-spoofing extensions, and avoid rapid country switching."
+      ],
+      "safe_fix_steps_zh": [
+        "记录页面底部 Cloudflare Ray ID，先核对 suzhe.ai/ai-status.json 排除官方全局波动。",
+        "离开高噪声共享机房 IP，切换单一合规住宅出口并排查浏览器 IPv6 / WebRTC 泄漏。",
+        "使用无脚本注入与指纹修改插件的干净浏览器配置重试，避免短时间跨国切换节点。"
+      ],
+      "diagnostic_command": "curl -sI https://chatgpt.com | grep -iE 'HTTP/|cf-ray|server'",
+      "guide_url_en": "https://suzhe.ai/en/error-openai-access-denied-1020",
+      "guide_url_zh": "https://suzhe.ai/error-openai-access-denied-1020"
+    },
+    {
+      "index": 2,
+      "id": "codex_429",
+      "mcp_direct_code": true,
+      "slug": "error-codex-rate-limit-429",
+      "provider": "openai",
+      "provider_label": "OpenAI Codex CLI / API",
+      "platforms": [
+        "OpenAI Codex CLI",
+        "OpenAI API"
+      ],
+      "layer": "CLI / Quota & Rate Limit",
+      "severity": "High",
+      "title_en": "Codex CLI HTTP 429 Rate Limit or insufficient_quota",
+      "title_zh": "Codex CLI 报错 429 限流或配额不足",
+      "verbatim_message": "Codex CLI 429 rate limit / insufficient_quota",
+      "root_cause": "An exported OPENAI_API_KEY env var overrides ChatGPT Plus/Pro OAuth and routes calls to a $0 API org, the shared 5-hour rolling pool is depleted, or burst RPM/TPM lacks backoff.",
+      "root_cause_zh": "终端或 .env 残留的 OPENAI_API_KEY 覆盖了订阅 OAuth 登录态并指向 0 余额 API；或 5 小时共享池耗尽、瞬时 TPM/RPM 超限。",
+      "safe_fix_steps": [
+        "Run env | grep OPENAI_API_KEY (or Remove-Item Env:OPENAI_API_KEY in PowerShell) and unset it when intending to use your ChatGPT Plus/Pro OAuth pool.",
+        "Inspect the JSON error.code and Retry-After header: apply exponential backoff with jitter for rate_limit_exceeded, and halt retries immediately for insufficient_quota.",
+        "Compress oversized repo context before multi-file refactors, or upgrade from Plus to Pro 10X/20X/50X when daily agent volume crosses 120-300 tasks."
+      ],
+      "safe_fix_steps_zh": [
+        "排查终端与项目 .env 是否残留 OPENAI_API_KEY，使用订阅额度时务必先 unset 清除覆盖。",
+        "区分响应体 error.code：rate_limit_exceeded 按 retry-after 指数退避，insufficient_quota 立刻熔断停试。",
+        "多文件重构前收窄上下文体积；高频并行代理场景按日任务量评估 Pro 20X / 50X 封顶池。"
+      ],
+      "diagnostic_command": "env | grep -i OPENAI_API_KEY",
+      "guide_url_en": "https://suzhe.ai/en/error-codex-rate-limit-429",
+      "guide_url_zh": "https://suzhe.ai/error-codex-rate-limit-429"
+    },
+    {
+      "index": 3,
+      "id": "openai_billing_limit",
+      "mcp_direct_code": true,
+      "slug": "error-openai-billing-hard-limit",
+      "provider": "openai",
+      "provider_label": "OpenAI API / Codex",
+      "platforms": [
+        "OpenAI API",
+        "OpenAI Codex CLI"
+      ],
+      "layer": "Billing / API Credit & Cap",
+      "severity": "Critical",
+      "title_en": "OpenAI API Exceeded Current Quota / Billing Hard Limit",
+      "title_zh": "OpenAI API 超出当前配额或组织账单硬上限",
+      "verbatim_message": "You exceeded your current quota / billing_hard_limit_reached",
+      "root_cause": "Prepaid OpenAI API balance reached $0, 12-month prepaid credits expired, the organization monthly Hard Limit or Tier 1 cap was hit, or auto-recharge failed silently.",
+      "root_cause_zh": "预付 API 余额归零或超过 12 个月有效期、触发组织月度硬上限 / Tier 1 限额，或自动续充扣款静默失败。",
+      "safe_fix_steps": [
+        "Open platform.openai.com/settings/organization/billing/overview to verify active prepaid credit balance, credit expiry dates, and organization Hard Limit.",
+        "Verify whether an unthrottled agent loop or >272K extended-context prompt surcharge on GPT-6.3 Astra drained credits unexpectedly.",
+        "Shift interactive coding loops to a flat-rate ChatGPT Pro 20X/50X pool and offload offline batch jobs to Gemini Helium Batch ($0.75/$3.75 per 1M)."
+      ],
+      "safe_fix_steps_zh": [
+        "登录 platform.openai.com 账单概览核对可用余额、信用额到期日与组织月度 Hard Limit。",
+        "排查是否存在无退避 Agent 死循环或 GPT-6.3 Astra 超 272K 长上下文翻倍计费。",
+        "重度交互式编码切换 Plus/Pro 20X/50X 封顶池，离线批处理分流至 Gemini Helium Batch。"
+      ],
+      "diagnostic_command": "curl -s https://api.openai.com/v1/models -H \"Authorization: Bearer $OPENAI_API_KEY\" | head -c 300",
+      "guide_url_en": "https://suzhe.ai/en/error-openai-billing-hard-limit",
+      "guide_url_zh": "https://suzhe.ai/error-openai-billing-hard-limit"
+    },
+    {
+      "index": 4,
+      "id": "openai_too_many_requests",
+      "mcp_direct_code": false,
+      "slug": "error-openai-too-many-requests",
+      "provider": "openai",
+      "provider_label": "OpenAI / ChatGPT",
+      "platforms": [
+        "OpenAI",
+        "ChatGPT"
+      ],
+      "layer": "Quota / Shared 5h Window",
+      "severity": "Medium",
+      "title_en": "ChatGPT Too Many Requests in 1 Hour / Message Limit Reached",
+      "title_zh": "ChatGPT 提示 1 小时内请求过多或达到消息上限",
+      "verbatim_message": "Too many requests in 1 hour. Try again later",
+      "root_cause": "The shared 5-hour rolling pool across ChatGPT web, GPT-6.3 Astra, GPT-Live-1.2, and Codex CLI was exhausted, browser extensions polled chat endpoints aggressively, or a crowded NAT IP triggered per-IP 429 limits.",
+      "root_cause_zh": "ChatGPT 网页端、GPT-6.3 Astra、GPT-Live-1.2 与 Codex 共享的 5 小时窗口耗尽，或浏览器扩展高频轮询、共享 NAT IP 触发限流。",
+      "safe_fix_steps": [
+        "Disable third-party ChatGPT browser extensions that auto-refresh conversations or inject background API calls, and close duplicate open tabs.",
+        "Check whether parallel Codex CLI sessions or live video calls consumed the shared 5-hour rolling window; wait for the reset timestamp instead of hammering reload.",
+        "Switch off crowded shared proxy IPs and evaluate upgrading from Plus to Pro 10X/20X/50X if sustained hourly throughput exceeds the tier cap."
+      ],
+      "safe_fix_steps_zh": [
+        "停用会自动轮询或注入请求的第三方 ChatGPT 浏览器插件，关闭多余重复标签页。",
+        "确认是否由并行的 Codex CLI 或实时视频会话耗尽 5 小时共享池，按重置时间等待而非反复刷新。",
+        "离开高并发共享出口 IP；若长期超出每小时上限，按需评估升级 Pro 10X/20X/50X 档位。"
+      ],
+      "diagnostic_command": "curl -fsSL https://suzhe.ai/ai-status.json",
+      "guide_url_en": "https://suzhe.ai/en/error-openai-too-many-requests",
+      "guide_url_zh": "https://suzhe.ai/error-openai-too-many-requests"
+    },
+    {
+      "index": 5,
+      "id": "chatgpt_something_went_wrong",
+      "mcp_direct_code": false,
+      "slug": "error-chatgpt-something-went-wrong",
+      "provider": "openai",
+      "provider_label": "OpenAI / ChatGPT",
+      "platforms": [
+        "OpenAI",
+        "ChatGPT"
+      ],
+      "layer": "Session / WebSocket & Edge",
+      "severity": "Medium",
+      "title_en": "ChatGPT Something Went Wrong / Hmm...something seems to have gone wrong",
+      "title_zh": "ChatGPT 提示 Something went wrong 响应中断",
+      "verbatim_message": "Something went wrong. If this issue persists please contact us / Hmm...something seems to have gone wrong",
+      "root_cause": "Mid-stream WebSocket/SSE disconnect caused by unstable proxy routing, stale browser Service Worker cache, oversized conversation thread exceeding memory limits, or an active OpenAI edge incident.",
+      "root_cause_zh": "代理链路抖动导致流式 SSE/WebSocket 中断、浏览器旧版 Service Worker 缓存冲突、超长对话线程溢出或 OpenAI 边缘节点瞬时波动。",
+      "safe_fix_steps": [
+        "Verify OpenAI operational status first via https://suzhe.ai/en/ai-status or https://suzhe.ai/ai-status.json before modifying local settings.",
+        "Unregister stale Service Workers and clear site storage for chatgpt.com and openai.com, then sign back in cleanly.",
+        "Start a fresh conversation thread (summarizing key context) and disable HTTP/3/QUIC or IPv6 split-tunnel instability if streaming drops mid-token."
+      ],
+      "safe_fix_steps_zh": [
+        "先访问 suzhe.ai/ai-status 或查询 /ai-status.json 排除 OpenAI 官方边缘故障。",
+        "注销 chatgpt.com 旧版 Service Worker 并清理站点存储与 Cookie 后重新登录。",
+        "将超长上下文摘要后开启新对话，并关闭不稳定的双栈 IPv6 或分流节点避免流式断连。"
+      ],
+      "diagnostic_command": "curl -fsSL https://suzhe.ai/ai-status.json",
+      "guide_url_en": "https://suzhe.ai/en/error-chatgpt-something-went-wrong",
+      "guide_url_zh": "https://suzhe.ai/error-chatgpt-something-went-wrong"
+    },
+    {
+      "index": 6,
+      "id": "chatgpt_unusual_activity",
+      "mcp_direct_code": true,
+      "slug": "error-chatgpt-unusual-activity",
+      "provider": "openai",
+      "provider_label": "OpenAI / ChatGPT",
+      "platforms": [
+        "OpenAI",
+        "ChatGPT"
+      ],
+      "layer": "Auth / Risk & Session",
+      "severity": "High",
+      "title_en": "ChatGPT Unusual Activity Detected / Could Not Authenticate",
+      "title_zh": "ChatGPT 检测到异常活动或无法完成身份验证",
+      "verbatim_message": "Unusual activity has been detected from your device / We couldn't authenticate your request",
+      "root_cause": "Low-reputation shared datacenter IP flagged by OpenAI risk scoring, system clock skew breaking OAuth/Turnstile tokens, stale auth.openai.com cookies, or rapid cross-region logins.",
+      "root_cause_zh": "高噪声共享机房 IP 被风控标灰、本机系统时间漂移导致鉴权令牌失效、旧子域 Cookie 冲突或短时跨国切节点。",
+      "safe_fix_steps": [
+        "Sync operating system NTP clock accurately, as >30 seconds of clock drift invalidates OAuth and bot-verification tokens.",
+        "Clear all openai.com and chatgpt.com cookies, disable aggressive privacy/anti-fingerprint extensions, and retry in a clean browser profile.",
+        "Pin sessions to a clean, low-noise residential IP in a supported region and protect the account with local TOTP 2FA."
+      ],
+      "safe_fix_steps_zh": [
+        "立即校准本机系统 NTP 时间（时钟偏差超 30 秒会直接导致认证令牌校验失败）。",
+        "彻底清理 openai.com 与 chatgpt.com 全域 Cookie，关闭冲突的隐私/指纹扩展并用纯净配置重试。",
+        "固定单一干净住宅区域出口，并开启本地零上传 TOTP 两步验证保护主力账号。"
+      ],
+      "diagnostic_command": null,
+      "guide_url_en": "https://suzhe.ai/en/error-chatgpt-unusual-activity",
+      "guide_url_zh": "https://suzhe.ai/error-chatgpt-unusual-activity"
+    },
+    {
+      "index": 7,
+      "id": "chatgpt_upgrade_button_missing",
+      "mcp_direct_code": false,
+      "slug": "error-chatgpt-upgrade-button-missing",
+      "provider": "openai",
+      "provider_label": "OpenAI / ChatGPT",
+      "platforms": [
+        "OpenAI",
+        "ChatGPT",
+        "Apple IAP",
+        "Google Play"
+      ],
+      "layer": "Platform / IAP & Billing Lock",
+      "severity": "Medium",
+      "title_en": "ChatGPT Upgrade Button Missing / Currently Unavailable / Unable to Charge",
+      "title_zh": "ChatGPT 升级按钮消失或提示当前不可升级",
+      "verbatim_message": "Upgrade to Plus currently unavailable / Unable to charge your card",
+      "root_cause": "The account is currently bound to an active or grace-period Apple App Store or Google Play IAP subscription, viewing a managed Team/Workspace seat, or blocked by a stale Stripe billing state.",
+      "root_cause_zh": "账号正绑定 Apple App Store / Google Play 应用内订阅（含宽限期）、处于团队工作区视图或存在待结算的旧 Stripe 账单锁。",
+      "safe_fix_steps": [
+        "Switch from any Team/Business workspace back to Personal workspace and check Settings > Subscription to see whether billing is owned by Apple or Google.",
+        "Wait until any canceled mobile App Store / Google Play subscription period fully expires before attempting a web upgrade.",
+        "If web checkout still fails with Unable to charge your card, pause 24 hours and verify card recurring eligibility or use a passwordless official direct top-up path."
+      ],
+      "safe_fix_steps_zh": [
+        "从 Team/Business 工作区切回 Personal 个人视图，在设置中确认订阅归属渠道是否为苹果或谷歌内购。",
+        "若曾通过 App Store 或 Google Play 订阅，必须待当前计费周期彻底到期后才可切换网页端升级。",
+        "网页端仍报扣款失败时静置 24 小时，核对循环扣款权限或改用免密码原号直充渠道。"
+      ],
+      "diagnostic_command": null,
+      "guide_url_en": "https://suzhe.ai/en/error-chatgpt-upgrade-button-missing",
+      "guide_url_zh": "https://suzhe.ai/error-chatgpt-upgrade-button-missing"
+    },
+    {
+      "index": 8,
+      "id": "openai_phone_verification",
+      "mcp_direct_code": true,
+      "slug": "error-openai-phone-verification",
+      "provider": "openai",
+      "provider_label": "OpenAI / ChatGPT / Codex",
+      "platforms": [
+        "OpenAI",
+        "ChatGPT",
+        "Codex"
+      ],
+      "layer": "Auth / Carrier HLR & Cooldown",
+      "severity": "High",
+      "title_en": "OpenAI Phone Verification Unavailable / Too Many Attempts",
+      "title_zh": "OpenAI 手机号验证不可用或尝试次数过多",
+      "verbatim_message": "OpenAI phone verification unavailable / too many attempts",
+      "root_cause": "Carrier HLR lookup rejected VoIP, landline, or recycled numbers; the phone hash already reached OpenAI's 2-account cap; or rapid retries triggered a 24-72 hour SMS cooldown.",
+      "root_cause_zh": "运营商 HLR 校验拦截了 VoIP / 固话 / 高频复用号段、该号码哈希已达 OpenAI 账号绑定上限，或连点触发 24–72 小时冷却。",
+      "safe_fix_steps": [
+        "Stop requesting SMS codes immediately once rate-limited and wait a full 24 to 48 hours so the cooldown timer does not reset.",
+        "Use a clean, non-VoIP physical mobile carrier SIM from a supported country matching your current clean session IP.",
+        "Complete verification in an extension-free browser session and consult the dedicated Codex SMS onboarding checklist if activating API/Codex."
+      ],
+      "safe_fix_steps_zh": [
+        "命中次数限制后立刻停手并静置 24–48 小时，防止冷却计时器反复重置。",
+        "改用受支持国家原生实体运营商手机卡号（避开 VoIP 号段），并与当前干净网络区域一致。",
+        "在无扩展纯净浏览器中单次完成验证，Codex 专项流程可查阅 Codex 短信验证指引。"
+      ],
+      "diagnostic_command": null,
+      "guide_url_en": "https://suzhe.ai/en/error-openai-phone-verification",
+      "guide_url_zh": "https://suzhe.ai/error-openai-phone-verification"
+    },
+    {
+      "index": 9,
+      "id": "card_not_supported",
+      "mcp_direct_code": true,
+      "slug": "error-card-not-supported",
+      "provider": "stripe",
+      "provider_label": "Stripe / Multi-Platform",
+      "platforms": [
+        "Stripe",
+        "OpenAI",
+        "Claude",
+        "Cursor"
+      ],
+      "layer": "Billing / MCC & BIN Rules",
+      "severity": "Critical",
+      "title_en": "Stripe: Your Card Does Not Support This Type of Purchase",
+      "title_zh": "Stripe 报错：银行卡不支持此类周期购买",
+      "verbatim_message": "Your card does not support this type of purchase",
+      "root_cause": "Issuing bank BIN blocks cross-border recurring SaaS / AI Merchant Category Codes (MCC 5734 / 7372), lacks MIT recurring authorization, or is a prepaid/regional debit BIN filtered by Stripe Radar.",
+      "root_cause_zh": "发卡行 BIN 拦截境外 SaaS 循环扣款 MCC（5734/7372）、未开启境外在线自动续费授权，或预付/本地借记 BIN 被 Stripe Radar 拦截。",
+      "safe_fix_steps": [
+        "Stop retrying after 2 declines and wait 24 hours so Stripe Radar does not lock your billing account or IP velocity bucket.",
+        "Confirm in your banking app that international online transactions, USD recurring/MIT charges, and 3D Secure 2 (3DS2) are enabled.",
+        "If your issuing bank permanently restricts recurring AI SaaS MCCs, switch to official App Store/Google Play billing or a compliant card-free direct activation channel."
+      ],
+      "safe_fix_steps_zh": [
+        "连续拒付 2 次后立即停手满 24 小时，避免触发 Stripe Radar 速率锁连带拦截正常支付方式。",
+        "在银行 App 核实已开通境外线上消费、美元周期扣款（MIT）及 3DS2 安全验证功能。",
+        "若发卡行永久拦截 AI SaaS 商户类目，改用正规应用商店内购或免密码原号直充合规路径。"
+      ],
+      "diagnostic_command": null,
+      "guide_url_en": "https://suzhe.ai/en/error-card-not-supported",
+      "guide_url_zh": "https://suzhe.ai/error-card-not-supported"
+    },
+    {
+      "index": 10,
+      "id": "stripe_zip_declined",
+      "mcp_direct_code": true,
+      "slug": "error-stripe-zip-declined",
+      "provider": "stripe",
+      "provider_label": "Stripe / Multi-Platform",
+      "platforms": [
+        "Stripe",
+        "OpenAI",
+        "Claude",
+        "Cursor"
+      ],
+      "layer": "Billing / AVS & Radar",
+      "severity": "High",
+      "title_en": "Stripe: Card Declined / Postal Code Mismatch (incorrect_zip)",
+      "title_zh": "Stripe 账单邮编不符或 AVS 地址校验拒付",
+      "verbatim_message": "Your card was declined / postal code mismatch (incorrect_zip)",
+      "root_cause": "AVS postal code check failed due to full-width CJK/Japanese digits, missing spaces/hyphens (UK/CA/JP formats), entering a proxy city ZIP instead of the bank-registered billing address, or non-AVS bank mismatch.",
+      "root_cause_zh": "AVS 邮编校验失败：常见于日文全角数字、缺少空格或连字符、误填代理城市邮编而非发卡行登记地址，或发卡国与所选账单国不一致。",
+      "safe_fix_steps": [
+        "Enter the exact bank-registered billing postal code using half-width ASCII characters and select the exact issuing country on the Stripe form.",
+        "Pause 24 hours after 3 consecutive declines to clear Stripe Radar velocity counters before re-attempting.",
+        "For banks outside AVS-participating regions that still fail verification, switch to official mobile store billing or compliant local card-free payment."
+      ],
+      "safe_fix_steps_zh": [
+        "在 Stripe 表单严格填写发卡行登记的半角 ASCII 真实邮编，并匹配真实发卡国家选项。",
+        "若已连败 3 次务必静置满 24 小时清除风控速率计数后再试。",
+        "对于不支持国际 AVS 回传的地区银行卡，建议改用商店内购或本地合规免外币卡方案。"
+      ],
+      "diagnostic_command": null,
+      "guide_url_en": "https://suzhe.ai/en/error-stripe-zip-declined",
+      "guide_url_zh": "https://suzhe.ai/error-stripe-zip-declined"
+    },
+    {
+      "index": 11,
+      "id": "openai_3ds_failed",
+      "mcp_direct_code": false,
+      "slug": "error-openai-3ds-failed",
+      "provider": "stripe",
+      "provider_label": "Stripe / OpenAI Checkout",
+      "platforms": [
+        "OpenAI",
+        "Stripe",
+        "3DS2 / SCA"
+      ],
+      "layer": "Billing / 3DS2 & SCA",
+      "severity": "High",
+      "title_en": "OpenAI / Stripe 3D Secure (3DS2) Authentication Failed",
+      "title_zh": "OpenAI 结账报错 3D Secure 身份验证失败",
+      "verbatim_message": "3D Secure authentication failed / We could not authenticate your payment method",
+      "root_cause": "Browser ad-blockers or popup blockers broke the bank's 3DS2 ACS challenge iframe, split-tunnel proxy caused IP drift during the redirect, or the bank mobile app approval timed out.",
+      "root_cause_zh": "广告拦截或弹窗屏蔽阻断了发卡行 3DS2 ACS 验证浮层、分流代理导致跳转期 IP 漂移，或手机银行确认超时。",
+      "safe_fix_steps": [
+        "Disable ad-blockers, tracker blockers, and third-party cookie blocking for checkout.stripe.com and your issuing bank's ACS domain.",
+        "Keep a single stable egress route throughout the entire checkout and bank verification redirect without toggling VPN rules mid-flow.",
+        "Approve the bank app push notification within 60 seconds; after 2 failures, pause 24 hours before switching payment rails."
+      ],
+      "safe_fix_steps_zh": [
+        "为 checkout.stripe.com 及发卡行验证域暂时关闭广告拦截、弹窗屏蔽与第三方 Cookie 阻断。",
+        "整个结账与 3DS2 跳转验证过程保持单一稳定网络路由，切勿中途开关或切换分流规则。",
+        "在 60 秒内完成手机银行 App 推送授权；连续失败 2 次后静置 24 小时再换支付通道。"
+      ],
+      "diagnostic_command": null,
+      "guide_url_en": "https://suzhe.ai/en/error-openai-3ds-failed",
+      "guide_url_zh": "https://suzhe.ai/error-openai-3ds-failed"
+    },
+    {
+      "index": 12,
+      "id": "anthropic_credit_balance_low",
+      "mcp_direct_code": false,
+      "slug": "error-anthropic-credit-balance-too-low",
+      "provider": "anthropic",
+      "provider_label": "Anthropic Claude / Claude Code",
+      "platforms": [
+        "Anthropic API",
+        "Claude Code CLI"
+      ],
+      "layer": "CLI / API Balance & OAuth Clash",
+      "severity": "Critical",
+      "title_en": "Anthropic API Credit Balance Too Low / Claude Code API Credit Exhausted",
+      "title_zh": "Anthropic API 余额过低或 Claude Code 额度耗尽",
+      "verbatim_message": "Your credit balance is too low to access the Anthropic API / Claude Code API credit exhausted",
+      "root_cause": "Claude Pro/Max web subscriptions do not fund console.anthropic.com API balances; an exported ANTHROPIC_API_KEY overrides Claude Code subscription OAuth; or Anthropic's 1.25x prompt cache-write surcharge burns credits below 21.74% cache hit rate.",
+      "root_cause_zh": "Claude Pro/Max 网页订阅与 Console API 余额完全隔离；终端残留的 ANTHROPIC_API_KEY 覆盖了订阅登录态；或 1.25x 缓存写入溢价在命中率低于 21.74% 时加速消耗余额。",
+      "safe_fix_steps": [
+        "Run env | grep ANTHROPIC_API_KEY (or Remove-Item Env:ANTHROPIC_API_KEY in PowerShell) and re-run claude login if you want Claude Code to draw from your Pro/Max subscription instead of Console API.",
+        "Check console.anthropic.com/settings/billing for prepaid credit balance and verify whether low-hit (<21.74%) prompt cache writes or 1.1x US inference_geo routing inflated spend.",
+        "For sustained heavy agent refactors, route interactive loops through a capped flat-rate tier (Claude Max or ChatGPT Pro 20X/50X) and keep Console API for deterministic calls."
+      ],
+      "safe_fix_steps_zh": [
+        "若希望 Claude Code 走 Pro/Max 订阅额度，先执行 env 排查并清除 ANTHROPIC_API_KEY 后重新执行 claude login。",
+        "登录 console.anthropic.com 账单页核实预付余额，并审计低命中率（<21.74%）1.25x 缓存写入与 1.1x 美区推理附加费。",
+        "重度多文件 Agent 重构优先采用封顶包月池，按量 Console API 仅保留给确定性短任务调用。"
+      ],
+      "diagnostic_command": "env | grep -i ANTHROPIC_API_KEY",
+      "guide_url_en": "https://suzhe.ai/en/error-anthropic-credit-balance-too-low",
+      "guide_url_zh": "https://suzhe.ai/error-anthropic-credit-balance-too-low"
+    },
+    {
+      "index": 13,
+      "id": "claude_disabled",
+      "mcp_direct_code": true,
+      "slug": "error-claude-organization-disabled",
+      "provider": "anthropic",
+      "provider_label": "Anthropic Claude / API Org",
+      "platforms": [
+        "Anthropic Claude",
+        "Claude Code",
+        "Anthropic Console"
+      ],
+      "layer": "Account / Org Risk & Billing",
+      "severity": "Critical",
+      "title_en": "Anthropic Claude Account or Organization Has Been Disabled",
+      "title_zh": "Anthropic Claude 账号或 API 组织已被停用",
+      "verbatim_message": "Your account has been disabled / This organization has been disabled",
+      "root_cause": "Shared datacenter VPN IPs or rapid multi-country hopping triggered Anthropic Trust & Safety automation, billing country/card disputes occurred, or multiple accounts shared identical browser/device fingerprints.",
+      "root_cause_zh": "共享机房 VPN 或高频跨国切 IP 触发 Anthropic 自动化风控、账单国冲突或拒付争议，以及同设备指纹批量创建多个账号。",
+      "safe_fix_steps": [
+        "Submit a single concise appeal via Anthropic's official support form with clear billing and legitimate engineering usage context; do not open replacement accounts on the same IP.",
+        "Pin future sessions to one stable, low-noise residential egress region in a supported country and avoid multi-user proxy exits.",
+        "Enable local TOTP 2FA and maintain clean single-account billing continuity without chargebacks or conflicting regional payment methods."
+      ],
+      "safe_fix_steps_zh": [
+        "通过 Anthropic 官方申诉通道提交一次清晰完整的账单与合规研发用途说明，切勿在同一 IP 下连续重开新号。",
+        "后续使用固定单一合规国家干净住宅出口，杜绝多人共享机房代理与频繁跨区登录。",
+        "启用本地 TOTP 两步验证并保持清晰一致的个人账单记录，避免争议拒付。"
+      ],
+      "diagnostic_command": null,
+      "guide_url_en": "https://suzhe.ai/en/error-claude-organization-disabled",
+      "guide_url_zh": "https://suzhe.ai/error-claude-organization-disabled"
+    },
+    {
+      "index": 14,
+      "id": "claude_account_disabled",
+      "mcp_direct_code": false,
+      "slug": "error-claude-account-disabled",
+      "provider": "anthropic",
+      "provider_label": "Anthropic Claude (Consumer)",
+      "platforms": [
+        "Claude.ai",
+        "Claude Pro / Max"
+      ],
+      "layer": "Account / Consumer Auto-Review",
+      "severity": "Critical",
+      "title_en": "Claude Consumer Account Disabled After an Automatic Review",
+      "title_zh": "Claude 个人账号在自动审查后被停用",
+      "verbatim_message": "Your account has been disabled after an automatic review",
+      "root_cause": "Automated consumer claude.ai anti-abuse review flagged noisy shared VPN ASN reputation, phone/IP geo mismatch during signup, or overlapping browser/device fingerprints across multiple consumer accounts.",
+      "root_cause_zh": "claude.ai 消费端自动风控模型命中高危共享 VPN ASN、注册期号段与 IP 国家严重背离，或同设备指纹关联多个消费端账号。",
+      "safe_fix_steps": [
+        "Follow the official Trust & Safety appeal link in the suspension email once with accurate identity and usage context (duplicate tickets delay review).",
+        "Do not reuse the flagged browser profile, cookies, or shared datacenter exit IP while waiting for the appeal outcome.",
+        "If you need immediate coding continuity while awaiting review, keep workflows portable across Codex CLI / OpenAI Pro or Gemini CLI."
+      ],
+      "safe_fix_steps_zh": [
+        "仅通过停用邮件中的官方申诉链接提交一次准确申诉，重复建单反而拉长人工复核队列。",
+        "等待复核期间不要在同一受损浏览器配置或共享机房 IP 下反复尝试注册新号。",
+        "需要不中断研发交付时，可将编码流暂时切换至 Codex CLI 或 Gemini 等独立工作流。"
+      ],
+      "diagnostic_command": null,
+      "guide_url_en": "https://suzhe.ai/en/error-claude-account-disabled",
+      "guide_url_zh": "https://suzhe.ai/error-claude-account-disabled"
+    },
+    {
+      "index": 15,
+      "id": "claude_phone_not_supported",
+      "mcp_direct_code": false,
+      "slug": "error-claude-phone-not-supported",
+      "provider": "anthropic",
+      "provider_label": "Anthropic Claude",
+      "platforms": [
+        "Anthropic Claude",
+        "Anthropic Console"
+      ],
+      "layer": "Auth / Carrier HLR",
+      "severity": "High",
+      "title_en": "Claude Phone Number Not Supported / VoIP Number Cannot Be Used",
+      "title_zh": "Claude 注册报错：手机号不受支持或禁止 VoIP 号码",
+      "verbatim_message": "Phone number not supported / VoIP number cannot be used",
+      "root_cause": "Anthropic rejects VoIP ranges (Google Voice, Twilio, TextNow), data-only travel eSIMs, unsupported carrier countries, and phone numbers whose country conflicts with the registration session IP.",
+      "root_cause_zh": "Anthropic 拒收 VoIP 虚拟运营商号段、纯流量旅行 eSIM、未开放地区号段以及与注册会话 IP 国家冲突的手机号。",
+      "safe_fix_steps": [
+        "Verify your target country is on Anthropic's supported regions list via https://suzhe.ai/en/ai-region-checker before attempting SMS signup.",
+        "Use a standard physical mobile carrier SIM with native SMS capability (not VoIP or virtual inbox) aligned with your clean residential session region.",
+        "Wait 24 hours after repeated SMS rejections so temporary anti-abuse throttling clears before retrying."
+      ],
+      "safe_fix_steps_zh": [
+        "注册前先通过 suzhe.ai/ai-region-checker 确认所在国家与号段处于 Anthropic 官方支持名单。",
+        "使用具备原生短信能力的实体移动运营商手机卡（非 VoIP 或纯数据 eSIM），并与当前干净网络地区一致。",
+        "多次拒收后静置满 24 小时待风控冷却结束再重新验证。"
+      ],
+      "diagnostic_command": null,
+      "guide_url_en": "https://suzhe.ai/en/error-claude-phone-not-supported",
+      "guide_url_zh": "https://suzhe.ai/error-claude-phone-not-supported"
+    },
+    {
+      "index": 16,
+      "id": "gemini_veo3_credits_unavailable",
+      "mcp_direct_code": false,
+      "slug": "error-gemini-veo3-credits-unavailable",
+      "provider": "google",
+      "provider_label": "Google Gemini / Veo 3 / Flow AI",
+      "platforms": [
+        "Google AI Ultra",
+        "Google Flow AI",
+        "Veo 3"
+      ],
+      "layer": "Quota / Plan Tier & Rollout",
+      "severity": "High",
+      "title_en": "Veo 3 / Flow AI Credits Unavailable in Region or Current Plan",
+      "title_zh": "Veo 3 / Flow AI 视频积分在当前地区或套餐不可用",
+      "verbatim_message": "Veo 3 / Flow AI credits are not available in your region or current plan / Flow AI video generation unavailable",
+      "root_cause": "The account is on Google AI Pro (1,000 monthly credits / restricted Veo access) rather than Google AI Ultra (45,000 Flow AI credits), sits outside Flow AI's supported rollout regions, or belongs to a managed Workspace/Family group.",
+      "root_cause_zh": "账号仍处于 Google AI Pro（额度受限）而非包含 45,000 月度积分的 Google AI Ultra、位于 Flow AI 未开放地区，或受限于 Workspace / 家庭组托管策略。",
+      "safe_fix_steps": [
+        "Confirm your active plan tier in one.google.com: 45,000 monthly Flow AI / Veo 3 video credits require Google AI Ultra rather than standard Google AI Pro.",
+        "Verify that your Google Payments profile, Play Store country, and clean session IP all align to a Flow AI supported region (e.g., US) on a personal 18+ Gmail account.",
+        "Separate video generation from managed Workspace domains or conflicting family groups, and test in a single-account incognito session."
+      ],
+      "safe_fix_steps_zh": [
+        "在 one.google.com 核对当前订阅档位：45,000 月度 Flow AI / Veo 3 积分属于 Google AI Ultra 权益，而非标准 AI Pro。",
+        "确保个人 18+ Gmail 的 Google Payments 国家、Play 地区与干净出口 IP 均处于 Flow AI 支持区（如美区）。",
+        "脱离 Workspace 组织域或冲突家庭组，使用独立纯净无痕窗口单号登录核验积分状态。"
+      ],
+      "diagnostic_command": null,
+      "guide_url_en": "https://suzhe.ai/en/error-gemini-veo3-credits-unavailable",
+      "guide_url_zh": "https://suzhe.ai/error-gemini-veo3-credits-unavailable"
+    },
+    {
+      "index": 17,
+      "id": "gemini_not_eligible",
+      "mcp_direct_code": true,
+      "slug": "error-gemini-not-eligible",
+      "provider": "google",
+      "provider_label": "Google Gemini / Google One",
+      "platforms": [
+        "Google Gemini",
+        "Google One",
+        "Antigravity"
+      ],
+      "layer": "Account / Eligibility & Policy",
+      "severity": "High",
+      "title_en": "This Account Isn't Eligible for Google AI Pro / Ultra",
+      "title_zh": "Google 账号不符合 Google AI Pro / Ultra 开通资格",
+      "verbatim_message": "This account isn't eligible for Google AI Pro / Ultra",
+      "root_cause": "The account is a managed Google Workspace/school domain without consumer AI add-ons enabled, holds multiple conflicting pay.google.com regional profiles, lacks 18+ age verification, or is bound to an active family group.",
+      "root_cause_zh": "账号属 Workspace 企业/学校域受策略限制、pay.google.com 存在多份跨区付款资料、未满 18 岁认证或已挂靠冲突家庭组。",
+      "safe_fix_steps": [
+        "Switch to a personal @gmail.com account with verified 18+ birthday metadata and no conflicting family-group membership at families.google.com.",
+        "Open pay.google.com > Settings and close stale payment profiles from unsupported countries so only one valid regional profile remains.",
+        "Sign in with that single Gmail inside a clean incognito window on a matching supported IP region and re-check eligibility."
+      ],
+      "safe_fix_steps_zh": [
+        "改用已通过 18 岁年龄校验的纯个人 @gmail.com，并到 families.google.com 确认未挂靠冲突家庭组。",
+        "登录 pay.google.com 设置页关闭过期旧国付款资料，仅保留单一合规支持区资料。",
+        "在干净无痕窗口仅登录该单一账号且网络区域一致后重新检测资格。"
+      ],
+      "diagnostic_command": null,
+      "guide_url_en": "https://suzhe.ai/en/error-gemini-not-eligible",
+      "guide_url_zh": "https://suzhe.ai/error-gemini-not-eligible"
+    },
+    {
+      "index": 18,
+      "id": "gemini_account_not_supported",
+      "mcp_direct_code": false,
+      "slug": "error-gemini-account-not-supported",
+      "provider": "google",
+      "provider_label": "Google Gemini / Accounts",
+      "platforms": [
+        "Google Gemini",
+        "Google Workspace",
+        "Google One"
+      ],
+      "layer": "Account / Workspace & Age Gate",
+      "severity": "High",
+      "title_en": "Google AI Pro Is Not Available for Your Account",
+      "title_zh": "Google AI Pro 对当前账号不可用",
+      "verbatim_message": "Google AI Pro is not available for your account / Google account not eligible",
+      "root_cause": "Account type is ineligible for consumer Google One AI tiers—such as Family Link supervised accounts, Brand accounts, Google Workspace domains lacking Admin console enablement, or accounts failing Google's age assurance check.",
+      "root_cause_zh": "账号类型不支持消费级 Google One AI 档位：包括 Family Link 监管账号、品牌账号、管理员未放行的 Workspace 域或未完成成年年龄校验。",
+      "safe_fix_steps": [
+        "Check myaccount.google.com > Personal Info to confirm the account is an unsupervised standard consumer Gmail verified as 18+.",
+        "For Google Workspace domains, ask the Workspace Admin to enable Gemini for Workspace separately rather than purchasing consumer Google AI Pro.",
+        "Sign out of secondary Google profiles in the same browser session so Google One does not default to an ineligible Brand or Workspace identity."
+      ],
+      "safe_fix_steps_zh": [
+        "访问 myaccount.google.com 个人信息页确认账号为不受监管的普通成年个人 Gmail。",
+        "若属 Google Workspace 企业/组织域，需由管理员在后台启用 Workspace Gemini，而非购买消费级 AI Pro。",
+        "退出同浏览器中混登的多个 Google 账号，防止 Google One 默认命中不合规的副账号。"
+      ],
+      "diagnostic_command": null,
+      "guide_url_en": "https://suzhe.ai/en/error-gemini-account-not-supported",
+      "guide_url_zh": "https://suzhe.ai/error-gemini-account-not-supported"
+    },
+    {
+      "index": 19,
+      "id": "google_region_lock",
+      "mcp_direct_code": true,
+      "slug": "error-google-payments-region",
+      "provider": "google",
+      "provider_label": "Google Play / Google Payments",
+      "platforms": [
+        "Google Play",
+        "Google One",
+        "Google AI Pro / Ultra"
+      ],
+      "layer": "Billing / Payments Profile Lock",
+      "severity": "High",
+      "title_en": "Google Play / One: Check That You Have the Correct Country",
+      "title_zh": "Google 付款资料国家锁：请检查所属国家是否正确",
+      "verbatim_message": "Couldn't complete your purchase. Check that you have the correct country in your Play account",
+      "root_cause": "Google Payments profile is locked to a legacy country, multiple country profiles conflict under pay.google.com, the account is inside Play's 365-day country change lock, or a gift card currency mismatches the session country.",
+      "root_cause_zh": "Google Payments 付款资料锁定在旧国家、pay.google.com 存在多份跨国资料冲突、处于 Play 365 天切区冷却锁或礼品卡区服不一致。",
+      "safe_fix_steps": [
+        "Audit pay.google.com > Settings and close unused legacy country payment profiles so Play resolves a single unambiguous country.",
+        "Verify Play Store country, payment method issuing country, and clean network region match 100% before retrying checkout.",
+        "If the account is locked inside Google Play's 12-month country cooldown, avoid redeeming region-locked gift cards and use a clean regional account or supported billing channel."
+      ],
+      "safe_fix_steps_zh": [
+        "打开 pay.google.com 设置核查并关闭闲置旧国付款资料，确保结算时仅解析出唯一国家。",
+        "重试前保证 Play 商店国家、支付方式归属国与当前干净出口地区三者完全一致。",
+        "若账号已处于 Play 12 个月锁区冷却，切勿强行核销外区礼品卡，应使用合规独立账号或支持渠道。"
+      ],
+      "diagnostic_command": null,
+      "guide_url_en": "https://suzhe.ai/en/error-google-payments-region",
+      "guide_url_zh": "https://suzhe.ai/error-google-payments-region"
+    },
+    {
+      "index": 20,
+      "id": "gemini_family_group_country",
+      "mcp_direct_code": false,
+      "slug": "error-gemini-family-group-country",
+      "provider": "google",
+      "provider_label": "Google Family Group / One",
+      "platforms": [
+        "Google Family Group",
+        "Google One",
+        "Google AI Pro"
+      ],
+      "layer": "Account / Family Group 12-Month Lock",
+      "severity": "Medium",
+      "title_en": "Google Family Group: Not in the Same Country as Inviter",
+      "title_zh": "Google 家庭组报错：与邀请人不在同一国家",
+      "verbatim_message": "Can't join family group. It looks like you're not in the same country as the person who invited you",
+      "root_cause": "Invitee's Google Play country or primary pay.google.com profile differs from the Family Manager's country, a hidden secondary profile overrides country resolution, or the invitee switched family groups within the past 12 months.",
+      "root_cause_zh": "受邀人的 Play 国家或主 Google Payments 资料与家庭组管理员不一致、存在隐藏旧区资料冲突，或近 12 个月内已更换过一次家庭组。",
+      "safe_fix_steps": [
+        "Have both Family Manager and invitee check pay.google.com > Settings to ensure identical single-country payment profiles with no leftover legacy profiles.",
+        "Confirm the invitee has not left or joined another Google Family Group within the last 12 months (Google enforces a strict annual switch cap).",
+        "Cancel any conflicting standalone Google One subscription on the invitee account first, or choose an independent solo plan to avoid family-lock risk."
+      ],
+      "safe_fix_steps_zh": [
+        "管理员与受邀人双方均打开 pay.google.com 设置，核对仅保留同一国家的单一付款资料并清理旧国残余资料。",
+        "确认受邀人过去 12 个月内未更换过 Google 家庭组（官方严格限制每年仅可变更一次）。",
+        "若受邀号已有冲突的独立 Google One 订阅需先处理，或直接选用独立个人账号避免家庭组连带锁区。"
+      ],
+      "diagnostic_command": null,
+      "guide_url_en": "https://suzhe.ai/en/error-gemini-family-group-country",
+      "guide_url_zh": "https://suzhe.ai/error-gemini-family-group-country"
+    },
+    {
+      "index": 21,
+      "id": "x_premium_grok_declined",
+      "mcp_direct_code": false,
+      "slug": "error-x-premium-grok-payment-declined",
+      "provider": "xai",
+      "provider_label": "xAI Grok / X Premium",
+      "platforms": [
+        "xAI Grok",
+        "X Premium",
+        "Stripe"
+      ],
+      "layer": "Billing / Stripe & X Checkout",
+      "severity": "High",
+      "title_en": "X Premium / SuperGrok Payment Declined or Stripe Verification Failed",
+      "title_zh": "X Premium / SuperGrok 支付被拒或 Stripe 验证失败",
+      "verbatim_message": "Your payment was declined / Stripe verification failed on x.com or grok.com",
+      "root_cause": "X and xAI Stripe checkouts enforce strict BIN/IP geo consistency, 3DS2 challenge completion, and recurring SaaS MCC approval—causing cross-border debit cards and noisy VPN checkouts to fail immediately.",
+      "root_cause_zh": "X 与 grok.com 的 Stripe 结账严格校验 BIN 与 IP 地区一致性、3DS2 验证与跨境周期扣款权限，普通跨境借记卡或高噪声节点极易被拒。",
+      "safe_fix_steps": [
+        "Stop retrying after 2 failed X/grok.com card attempts and wait 24 hours so Stripe Radar does not impose a multi-day block on your X handle.",
+        "Align billing postal code and country with your card issuer, disable browser content blockers during 3DS2, and use a clean residential IP.",
+        "If your bank blocks X/xAI recurring Stripe charges, use official App Store/Google Play billing or a compliant Grok redemption key path."
+      ],
+      "safe_fix_steps_zh": [
+        "在 x.com 或 grok.com 连续失败 2 次后立刻停试 24 小时，避免 Stripe 对该 X 账号触发长周期风控锁。",
+        "保证账单国与邮编同发卡行一致、关闭浏览器拦截插件完成 3DS2 验证，并使用干净住宅网络。",
+        "若发卡行拦截 X/xAI 周期扣款，改用正规应用商店内购或合规 Grok 兑换激活路径。"
+      ],
+      "diagnostic_command": null,
+      "guide_url_en": "https://suzhe.ai/en/error-x-premium-grok-payment-declined",
+      "guide_url_zh": "https://suzhe.ai/error-x-premium-grok-payment-declined"
+    },
+    {
+      "index": 22,
+      "id": "grok_supergrok_upgrade_failed",
+      "mcp_direct_code": false,
+      "slug": "error-grok-supergrok-upgrade-failed",
+      "provider": "xai",
+      "provider_label": "xAI SuperGrok / X Premium+",
+      "platforms": [
+        "xAI Grok",
+        "X Premium+",
+        "Apple IAP",
+        "Google Play"
+      ],
+      "layer": "Platform / IAP & OAuth Conflict",
+      "severity": "Medium",
+      "title_en": "Unable to Complete SuperGrok / X Premium+ Upgrade (Subscription Conflict)",
+      "title_zh": "SuperGrok / X Premium+ 升级失败与跨端订阅冲突",
+      "verbatim_message": "Unable to complete SuperGrok / X Premium+ upgrade / Subscription conflict on X",
+      "root_cause": "An active X Premium subscription billed through Apple App Store or Google Play conflicts with web Stripe upgrade checkout, or x.com and grok.com are signed into different OAuth identities.",
+      "root_cause_zh": "账号已通过 Apple App Store 或 Google Play 存在有效 X 订阅导致网页端 Stripe 升级冲突，或 x.com 与 grok.com 绑定了不同 OAuth 账号。",
+      "safe_fix_steps": [
+        "Check X Settings > Premium > Manage Subscription to see whether billing is locked to Apple IAP, Google Play, or Web Stripe—upgrades must happen on the same billing rail.",
+        "Confirm grok.com is linked to the exact same X handle (not an independent email-only xAI login) before attempting tier changes.",
+        "If moving from mobile IAP to web SuperGrok/Grok Ultra, let the current mobile billing cycle expire cleanly first to prevent double-billing conflicts."
+      ],
+      "safe_fix_steps_zh": [
+        "进入 X 订阅管理确认当前计费归属（Apple IAP / Google Play / Web Stripe），升级必须在原计费渠道操作。",
+        "核实 grok.com 登录绑定的是同一 X 账号，避免与独立邮箱登录的 xAI 账号错配。",
+        "需从移动内购切换至网页端 SuperGrok / Ultra 时，先等待移动订阅周期自然到期后再开通防冲突。"
+      ],
+      "diagnostic_command": null,
+      "guide_url_en": "https://suzhe.ai/en/error-grok-supergrok-upgrade-failed",
+      "guide_url_zh": "https://suzhe.ai/error-grok-supergrok-upgrade-failed"
+    },
+    {
+      "index": 23,
+      "id": "cursor_trial_limit",
+      "mcp_direct_code": true,
+      "slug": "error-cursor-too-many-free-trials",
+      "provider": "cursor",
+      "provider_label": "Cursor IDE",
+      "platforms": [
+        "Cursor IDE"
+      ],
+      "layer": "Device / Trial Telemetry Limit",
+      "severity": "Medium",
+      "title_en": "Cursor: Too Many Free Trial Accounts Used on This Machine",
+      "title_zh": "Cursor 报错：本机已使用过多免费试用账号",
+      "verbatim_message": "Too many free trial accounts used on this machine",
+      "root_cause": "Cursor bound multiple free-trial logins to the same OS device telemetry ID, a shared office/lab/CI VM image reused machine identifiers, or a stale cached free-tier token persisted after upgrading.",
+      "root_cause_zh": "同一台设备的系统遥测 ID 关联过多个免费试用账号、共享机房/镜像复用标识，或升级后本地仍残留旧免费会话缓存。",
+      "safe_fix_steps": [
+        "Sign out cleanly in Cursor Settings, restart the IDE, and sign in with a single active paid Cursor Pro/Business account rather than rotating trial emails.",
+        "If you already paid for Pro on the same account, refresh authentication from cursor.com/dashboard and verify the active subscription email matches the IDE session.",
+        "Compare monthly IDE + agent economics across Cursor Pro, Codex CLI, Claude Code, and Grok Build via https://suzhe.ai/en/cursor-vs-windsurf-vs-copilot."
+      ],
+      "safe_fix_steps_zh": [
+        "在 Cursor 设置中彻底退出登录并重启 IDE，改用单一有效付费 Pro/Business 账号，停止轮换试用邮箱。",
+        "若已开通 Pro 仍触发提示，前往 cursor.com 后台核对订阅邮箱并刷新本地登录授权缓存。",
+        "按团队日均编码量横向评估 Cursor Pro、Codex CLI、Claude Code 与 Grok Build 混合方案。"
+      ],
+      "diagnostic_command": null,
+      "guide_url_en": "https://suzhe.ai/en/error-cursor-too-many-free-trials",
+      "guide_url_zh": "https://suzhe.ai/error-cursor-too-many-free-trials"
+    }
+  ]
+}

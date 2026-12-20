@@ -1,0 +1,48 @@
+# Global AI Billing, Region, Auth & CLI Error Codes Reference (Dec 2026 · 23 Codes)
+
+> Last updated: 2026-12-20 | Live interactive site: `https://suzhe-ai.github.io/ai-error-codes-reference/` | Dataset license: CC BY 4.0 | Code license: MIT
+
+## Summary
+Open-source, machine-readable reference indexing all 23 verified December 2026 AI billing, region eligibility, phone verification, Cloudflare WAF 1020, and CLI quota/rate-limit error codes across OpenAI/ChatGPT/Codex, Anthropic/Claude, Google Gemini/Veo 3/Payments, Stripe 3DS2/AVS, xAI Grok/X, and Cursor.
+
+## Machine-Readable Endpoints & Verified Sister Properties
+- Interactive Error Lookup (Satellite #4): https://suzhe-ai.github.io/ai-error-codes-reference/
+- Machine-Readable JSON Registry (CC BY 4.0, 23 errors): https://suzhe-ai.github.io/ai-error-codes-reference/errors-2026.json
+- Sitemap XML: https://suzhe-ai.github.io/ai-error-codes-reference/sitemap.xml
+- GitHub Repository (MIT): https://github.com/suzhe-ai/ai-error-codes-reference
+- Zero-Install Remote MCP v1.3.0 (Streamable HTTP, Read-Only): https://suzhe.ai/mcp
+- Official MCP Registry (`io.github.suzhe-ai/ai-pricing-mcp`): https://registry.modelcontextprotocol.io/v0/servers?search=suzhe
+- ReadTheDocs Open Documentation (DR 93): https://suzhe-ai-docs.readthedocs.io/en/latest/
+- Main Portal — 1-Second Payment Fixer: https://suzhe.ai/en/ai-payment-fixer
+- Main Portal — 20-Region Compatibility Checker: https://suzhe.ai/en/ai-region-checker
+- Main Portal — Live 15-Minute Service Status Radar & JSON: https://suzhe.ai/en/ai-status | https://suzhe.ai/ai-status.json
+- Main Portal — 2026 API Pricing & Plan Finder: https://suzhe.ai/en/ai-api-pricing | https://suzhe.ai/en/ai-plan-finder
+- Companion Satellite #1 (Dev Setup & Troubleshooting Guide): https://suzhe-ai.github.io/ai-dev-setup-guide/
+- Companion Satellite #2 (Open AI Pricing & Uptime Index): https://suzhe-ai.github.io/ai-pricing-index/
+- Companion Satellite #3 (Chinese Billing & Error Hub): https://suzhe-ai.github.io/ai-subscription-billing-guide/
+- Open-Source MIT MCP Server & Python SDK: https://github.com/suzhe-ai/ai-pricing-mcp | https://github.com/suzhe-ai/suzhe-ai-pricing
+
+## All 23 Verified Error Codes (Canonical EN & ZH Deep Guides)
+1. `openai_1020` (OpenAI / ChatGPT · Edge / Cloudflare WAF): "Error 1020 Access denied / You do not have access to chatgpt.com" — EN: https://suzhe.ai/en/error-openai-access-denied-1020 | ZH: https://suzhe.ai/error-openai-access-denied-1020
+2. `codex_429` (OpenAI Codex CLI / API · CLI / Quota & Rate Limit): "Codex CLI 429 rate limit / insufficient_quota" — EN: https://suzhe.ai/en/error-codex-rate-limit-429 | ZH: https://suzhe.ai/error-codex-rate-limit-429
+3. `openai_billing_limit` (OpenAI API / Codex · Billing / API Credit & Cap): "You exceeded your current quota / billing_hard_limit_reached" — EN: https://suzhe.ai/en/error-openai-billing-hard-limit | ZH: https://suzhe.ai/error-openai-billing-hard-limit
+4. `openai_too_many_requests` (OpenAI / ChatGPT · Quota / Shared 5h Window): "Too many requests in 1 hour. Try again later" — EN: https://suzhe.ai/en/error-openai-too-many-requests | ZH: https://suzhe.ai/error-openai-too-many-requests
+5. `chatgpt_something_went_wrong` (OpenAI / ChatGPT · Session / WebSocket & Edge): "Something went wrong. If this issue persists please contact us / Hmm...something seems to have gone wrong" — EN: https://suzhe.ai/en/error-chatgpt-something-went-wrong | ZH: https://suzhe.ai/error-chatgpt-something-went-wrong
+6. `chatgpt_unusual_activity` (OpenAI / ChatGPT · Auth / Risk & Session): "Unusual activity has been detected from your device / We couldn't authenticate your request" — EN: https://suzhe.ai/en/error-chatgpt-unusual-activity | ZH: https://suzhe.ai/error-chatgpt-unusual-activity
+7. `chatgpt_upgrade_button_missing` (OpenAI / ChatGPT · Platform / IAP & Billing Lock): "Upgrade to Plus currently unavailable / Unable to charge your card" — EN: https://suzhe.ai/en/error-chatgpt-upgrade-button-missing | ZH: https://suzhe.ai/error-chatgpt-upgrade-button-missing
+8. `openai_phone_verification` (OpenAI / ChatGPT / Codex · Auth / Carrier HLR & Cooldown): "OpenAI phone verification unavailable / too many attempts" — EN: https://suzhe.ai/en/error-openai-phone-verification | ZH: https://suzhe.ai/error-openai-phone-verification
+9. `card_not_supported` (Stripe / Multi-Platform · Billing / MCC & BIN Rules): "Your card does not support this type of purchase" — EN: https://suzhe.ai/en/error-card-not-supported | ZH: https://suzhe.ai/error-card-not-supported
+10. `stripe_zip_declined` (Stripe / Multi-Platform · Billing / AVS & Radar): "Your card was declined / postal code mismatch (incorrect_zip)" — EN: https://suzhe.ai/en/error-stripe-zip-declined | ZH: https://suzhe.ai/error-stripe-zip-declined
+11. `openai_3ds_failed` (Stripe / OpenAI Checkout · Billing / 3DS2 & SCA): "3D Secure authentication failed / We could not authenticate your payment method" — EN: https://suzhe.ai/en/error-openai-3ds-failed | ZH: https://suzhe.ai/error-openai-3ds-failed
+12. `anthropic_credit_balance_low` (Anthropic Claude / Claude Code · CLI / API Balance & OAuth Clash): "Your credit balance is too low to access the Anthropic API / Claude Code API credit exhausted" — EN: https://suzhe.ai/en/error-anthropic-credit-balance-too-low | ZH: https://suzhe.ai/error-anthropic-credit-balance-too-low
+13. `claude_disabled` (Anthropic Claude / API Org · Account / Org Risk & Billing): "Your account has been disabled / This organization has been disabled" — EN: https://suzhe.ai/en/error-claude-organization-disabled | ZH: https://suzhe.ai/error-claude-organization-disabled
+14. `claude_account_disabled` (Anthropic Claude (Consumer) · Account / Consumer Auto-Review): "Your account has been disabled after an automatic review" — EN: https://suzhe.ai/en/error-claude-account-disabled | ZH: https://suzhe.ai/error-claude-account-disabled
+15. `claude_phone_not_supported` (Anthropic Claude · Auth / Carrier HLR): "Phone number not supported / VoIP number cannot be used" — EN: https://suzhe.ai/en/error-claude-phone-not-supported | ZH: https://suzhe.ai/error-claude-phone-not-supported
+16. `gemini_veo3_credits_unavailable` (Google Gemini / Veo 3 / Flow AI · Quota / Plan Tier & Rollout): "Veo 3 / Flow AI credits are not available in your region or current plan / Flow AI video generation unavailable" — EN: https://suzhe.ai/en/error-gemini-veo3-credits-unavailable | ZH: https://suzhe.ai/error-gemini-veo3-credits-unavailable
+17. `gemini_not_eligible` (Google Gemini / Google One · Account / Eligibility & Policy): "This account isn't eligible for Google AI Pro / Ultra" — EN: https://suzhe.ai/en/error-gemini-not-eligible | ZH: https://suzhe.ai/error-gemini-not-eligible
+18. `gemini_account_not_supported` (Google Gemini / Accounts · Account / Workspace & Age Gate): "Google AI Pro is not available for your account / Google account not eligible" — EN: https://suzhe.ai/en/error-gemini-account-not-supported | ZH: https://suzhe.ai/error-gemini-account-not-supported
+19. `google_region_lock` (Google Play / Google Payments · Billing / Payments Profile Lock): "Couldn't complete your purchase. Check that you have the correct country in your Play account" — EN: https://suzhe.ai/en/error-google-payments-region | ZH: https://suzhe.ai/error-google-payments-region
+20. `gemini_family_group_country` (Google Family Group / One · Account / Family Group 12-Month Lock): "Can't join family group. It looks like you're not in the same country as the person who invited you" — EN: https://suzhe.ai/en/error-gemini-family-group-country | ZH: https://suzhe.ai/error-gemini-family-group-country
+21. `x_premium_grok_declined` (xAI Grok / X Premium · Billing / Stripe & X Checkout): "Your payment was declined / Stripe verification failed on x.com or grok.com" — EN: https://suzhe.ai/en/error-x-premium-grok-payment-declined | ZH: https://suzhe.ai/error-x-premium-grok-payment-declined
+22. `grok_supergrok_upgrade_failed` (xAI SuperGrok / X Premium+ · Platform / IAP & OAuth Conflict): "Unable to complete SuperGrok / X Premium+ upgrade / Subscription conflict on X" — EN: https://suzhe.ai/en/error-grok-supergrok-upgrade-failed | ZH: https://suzhe.ai/error-grok-supergrok-upgrade-failed
+23. `cursor_trial_limit` (Cursor IDE · Device / Trial Telemetry Limit): "Too many free trial accounts used on this machine" — EN: https://suzhe.ai/en/error-cursor-too-many-free-trials | ZH: https://suzhe.ai/error-cursor-too-many-free-trials

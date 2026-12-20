@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://suzhe-ai.github.io/ai-error-codes-reference/sitemap.xml
