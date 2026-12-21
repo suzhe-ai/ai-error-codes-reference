@@ -17,6 +17,9 @@ Open-source, machine-readable reference indexing all 23 verified December 2026 A
 - Main Portal — 20-Region Compatibility Checker: https://suzhe.ai/en/ai-region-checker
 - Main Portal — Live 15-Minute Service Status Radar & JSON: https://suzhe.ai/en/ai-status | https://suzhe.ai/ai-status.json
 - Main Portal — 2026 API Pricing & Plan Finder: https://suzhe.ai/en/ai-api-pricing | https://suzhe.ai/en/ai-plan-finder
+- Main Portal — ChatGPT Plus / Pro Direct Recharge (ZH): https://suzhe.ai/gpt
+- Main Portal — ChatGPT Plus Solo Subscription Guide (EN): https://suzhe.ai/en/chatgpt-plus
+- Main Portal — No-Credit-Card AI Subscription Activation Guide: https://suzhe.ai/no-credit-card-ai
 - Companion Satellite #1 (Dev Setup & Troubleshooting Guide): https://suzhe-ai.github.io/ai-dev-setup-guide/
 - Companion Satellite #2 (Open AI Pricing & Uptime Index): https://suzhe-ai.github.io/ai-pricing-index/
 - Companion Satellite #3 (Chinese Billing & Error Hub): https://suzhe-ai.github.io/ai-subscription-billing-guide/
