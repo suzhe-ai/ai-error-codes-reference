@@ -1,17 +1,18 @@
-# Global AI Error Codes Reference (Dec 2026 · 23 Verified Codes)
+# Global AI Error Codes Reference (Dec 2026 · 27 Verified Codes)
 
-[![Live Lookup](https://img.shields.io/badge/Live%20Lookup-23%20Error%20Codes-0071e3?style=flat-square)](https://suzhe-ai.github.io/ai-error-codes-reference/)
-[![Updated](https://img.shields.io/badge/Updated-2026--12--20-16a34a?style=flat-square)](https://github.com/suzhe-ai/ai-error-codes-reference)
+[![Live Lookup](https://img.shields.io/badge/Live%20Lookup-27%20Error%20Codes-0071e3?style=flat-square)](https://suzhe-ai.github.io/ai-error-codes-reference/)
+[![Updated](https://img.shields.io/badge/Updated-2026--12--22-16a34a?style=flat-square)](https://github.com/suzhe-ai/ai-error-codes-reference)
 [![JSON Registry](https://img.shields.io/badge/Data-CC%20BY%204.0%20JSON-0f172a?style=flat-square)](https://suzhe-ai.github.io/ai-error-codes-reference/errors-2026.json)
 [![License: MIT](https://img.shields.io/badge/Code%20License-MIT-2563eb?style=flat-square)](LICENSE)
-[![Remote MCP v1.3.0](https://img.shields.io/badge/Remote%20MCP-v1.3.0%20suzhe.ai%2Fmcp-6d28d9?style=flat-square)](https://suzhe.ai/mcp)
-[![ReadTheDocs](https://img.shields.io/badge/ReadTheDocs-Open%20Docs-0ea5e9?style=flat-square)](https://suzhe-ai-docs.readthedocs.io/en/latest/)
+[![Remote MCP v1.5.0](https://img.shields.io/badge/Remote%20MCP-v1.5.0%20suzhe.ai%2Fmcp-6d28d9?style=flat-square)](https://suzhe.ai/mcp)
+[![ReadTheDocs](https://img.shields.io/badge/ReadTheDocs-Claude%205.6%20Guide-0ea5e9?style=flat-square)](https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/)
 
 > **Interactive Lookup Site:** **[https://suzhe-ai.github.io/ai-error-codes-reference/](https://suzhe-ai.github.io/ai-error-codes-reference/)**
 > **Machine-Readable JSON (`CC BY 4.0`):** [`errors-2026.json`](https://suzhe-ai.github.io/ai-error-codes-reference/errors-2026.json) · **AI Crawler Summary:** [`llms.txt`](https://suzhe-ai.github.io/ai-error-codes-reference/llms.txt)
-> **Zero-Install Remote MCP (`v1.3.0`):** `https://suzhe.ai/mcp` · **ReadTheDocs:** [suzhe-ai-docs.readthedocs.io](https://suzhe-ai-docs.readthedocs.io/en/latest/)
+> **Zero-Install Remote MCP (`v1.5.0`):** `https://suzhe.ai/mcp` · **ReadTheDocs:** [Claude 5.6 vs. GPT-6.3 Astra](https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/)
+> **Direct Onboarding（苏哲AI 稳定运营 1 年 · Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070）:** [`suzhe.ai/gpt`](https://suzhe.ai/gpt?utm_source=ai_error_codes_reference&utm_medium=readme&utm_campaign=claude56_day1) · [`suzhe.ai/en/chatgpt-plus`](https://suzhe.ai/en/chatgpt-plus?utm_source=ai_error_codes_reference&utm_medium=readme&utm_campaign=claude56_day1) · [`suzhe.ai/no-credit-card-ai`](https://suzhe.ai/no-credit-card-ai?utm_source=ai_error_codes_reference&utm_medium=readme&utm_campaign=claude56_day1)
 
-Open-source bilingual (**English + 简体中文**) engineering reference indexing all **23 verified December 2026 AI billing, region lock, phone verification, Cloudflare WAF, and CLI quota error codes** across **OpenAI / ChatGPT / Codex**, **Anthropic / Claude**, **Google Gemini / Veo 3 / Payments**, **Stripe 3DS2 / AVS**, **xAI Grok / X**, and **Cursor**.
+Open-source bilingual (**English + 简体中文**) engineering reference indexing all **27 verified December 2026 AI billing, Claude Opus 5.6 & Sonnet 5.6 HTTP 400 (`effort` `xhigh`/`max` + `thinking disabled`, Sonnet 5.6 mandatory thinking, mid-turn `output_config.effort`, modified `thinking` block & `schema_enforcement_failed`), region lock, phone verification, Cloudflare WAF, and CLI quota error codes**.
 
 ---
 
@@ -42,6 +43,17 @@ Open-source bilingual (**English + 简体中文**) engineering reference indexin
 | 21 | `x_premium_grok_declined` | xAI Grok / X Premium | Billing / Stripe & X Checkout | `Your payment was declined / Stripe verification failed on x.com or grok.com` | auto | [EN](https://suzhe.ai/en/error-x-premium-grok-payment-declined) · [中文](https://suzhe.ai/error-x-premium-grok-payment-declined) |
 | 22 | `grok_supergrok_upgrade_failed` | xAI SuperGrok / X Premium+ | Platform / IAP & OAuth Conflict | `Unable to complete SuperGrok / X Premium+ upgrade / Subscription conflict on X` | auto | [EN](https://suzhe.ai/en/error-grok-supergrok-upgrade-failed) · [中文](https://suzhe.ai/error-grok-supergrok-upgrade-failed) |
 | 23 | `cursor_trial_limit` | Cursor IDE | Device / Trial Telemetry Limit | `Too many free trial accounts used on this machine` | `v1.3.0` | [EN](https://suzhe.ai/en/error-cursor-too-many-free-trials) · [中文](https://suzhe.ai/error-cursor-too-many-free-trials) |
+| 24 | `claude_56_effort_thinking_conflict` | Anthropic Claude 5.6 API | Messages API / Config | `HTTP 400 invalid_request_error: effort xhigh/max cannot be combined with thinking disabled on Claude 5.6` | `v1.5.0` | [Claude 5.6 Guide](https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/) |
+| 25 | `claude_56_sonnet_thinking_required` | Anthropic Claude Sonnet 5.6 | Messages API / Model Policy | `HTTP 400 invalid_request_error: thinking type disabled is not supported on claude-sonnet-5-6` | `v1.5.0` | [Claude 5.6 Guide](https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/) |
+| 26 | `claude_56_effort_midturn_switch` | Anthropic Claude 5.6 API | Messages API / Multi-Turn | `HTTP 400 invalid_request_error: effort cannot change when thinking is disabled on this model / mid-turn output_config.effort switch` | `v1.5.0` | [Claude 5.6 Guide](https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/) |
+| 27 | `claude_56_thinking_block_schema_failed` | Anthropic Claude 5.6 Structured | History & JSON Schema | `HTTP 400 schema_enforcement_failed: thinking block modified or deprecated nullable JSON schema keyword` | `v1.5.0` | [Claude 5.6 Guide](https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/) |
+
+### Claude Opus 5.6 & Sonnet 5.6 vs. GPT-6.3 Astra Quick Matrix
+
+| Dimension | Claude Opus 5.6 | Claude Sonnet 5.6 | GPT-6.3 Astra |
+| --- | --- | --- | --- |
+| **API Rate (In / Out per 1M)** | `$4.00 / $20.00` (`$0.40` cached) | `$2.00 / $10.00` (`$0.20` cached) | `$8.00 / $40.00` (`>272K` `2×` cliff `$16/$80`) |
+| **Benchmarks & Subscription** | AA v5.1 **65** · Holiday `2×` (Dec 21–Jan 3) | Free-tier default · Mandatory thinking | Plus/Pro `3×` quota · Persistent Mode `24h` |
 
 ---
 
