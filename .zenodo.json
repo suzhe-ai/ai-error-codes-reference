@@ -1,0 +1,58 @@
+{
+  "title": "2026 Global AI Billing, Claude 5.6 API, Region, Auth & CLI Error Codes Reference (27 Codes)",
+  "description": "Independent CC BY 4.0 machine-readable JSON registry and diagnostic guide covering 27 verified December 2026 AI billing, Stripe Radar BIN/AVS/3DS2, Cloudflare WAF 1020, Google Payments region lock, Codex HTTP 429, and 4 Claude Opus/Sonnet 5.6 HTTP 400 validation errors, alongside Claude 5.6 vs. GPT-6.3 Astra (272K context cliff) pricing benchmarks.",
+  "license": "CC-BY-4.0",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "version": "2026.12.22",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "SuZhe AI Research",
+      "affiliation": "SuZhe AI (https://suzhe.ai)"
+    }
+  ],
+  "keywords": [
+    "AI error codes",
+    "Claude Opus 5.6",
+    "Claude Sonnet 5.6",
+    "GPT-6.3 Astra",
+    "272K context cliff",
+    "Stripe 3DS2",
+    "Codex 429",
+    "Cloudflare 1020",
+    "MCP"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://suzhe-ai.github.io/ai-error-codes-reference/",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://suzhe.ai/gpt",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://suzhe.ai/en/ai-payment-fixer",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://suzhe-ai.github.io/ai-pricing-index/",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/suzhe-ai/ai-pricing-mcp",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}
