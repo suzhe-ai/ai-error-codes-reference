@@ -68,8 +68,9 @@ jobs:
           }).encode("utf-8")
 
           endpoints = [
+              "https://api.indexnow.org/indexnow",
               "https://yandex.com/indexnow",
-              "https://bing.com/indexnow",
+              "https://www.bing.com/indexnow",
           ]
           failed = False
           for ep in endpoints:

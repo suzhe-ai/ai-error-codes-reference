@@ -1,18 +1,18 @@
-# Global AI Error Codes Reference (Dec 2026 · 27 Verified Codes)
+# Global AI Error Codes Reference (Dec 2026 · 29 Verified Codes)
 
-[![Live Lookup](https://img.shields.io/badge/Live%20Lookup-27%20Error%20Codes-0071e3?style=flat-square)](https://suzhe-ai.github.io/ai-error-codes-reference/)
-[![Updated](https://img.shields.io/badge/Updated-2026--12--22-16a34a?style=flat-square)](https://github.com/suzhe-ai/ai-error-codes-reference)
+[![Live Lookup](https://img.shields.io/badge/Live%20Lookup-29%20Error%20Codes-0071e3?style=flat-square)](https://suzhe-ai.github.io/ai-error-codes-reference/)
+[![Updated](https://img.shields.io/badge/Updated-2026--12--23-16a34a?style=flat-square)](https://github.com/suzhe-ai/ai-error-codes-reference)
 [![JSON Registry](https://img.shields.io/badge/Data-CC%20BY%204.0%20JSON-0f172a?style=flat-square)](https://suzhe-ai.github.io/ai-error-codes-reference/errors-2026.json)
 [![License: MIT](https://img.shields.io/badge/Code%20License-MIT-2563eb?style=flat-square)](LICENSE)
 [![Remote MCP v1.5.0](https://img.shields.io/badge/Remote%20MCP-v1.5.0%20suzhe.ai%2Fmcp-6d28d9?style=flat-square)](https://suzhe.ai/mcp)
 [![ReadTheDocs](https://img.shields.io/badge/ReadTheDocs-Claude%205.6%20Guide-0ea5e9?style=flat-square)](https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/)
 
-> **Interactive Lookup Site:** **[https://suzhe-ai.github.io/ai-error-codes-reference/](https://suzhe-ai.github.io/ai-error-codes-reference/)**
+> **Interactive Lookup Site:** **[https://suzhe-ai.github.io/ai-error-codes-reference/](https://suzhe-ai.github.io/ai-error-codes-reference/)** · **[Ramp Limit & RU/IR BEP20 Runbook](https://suzhe-ai.github.io/ai-error-codes-reference/claude-56-ramp-limit-bep20.html)**
 > **Machine-Readable JSON (`CC BY 4.0`):** [`errors-2026.json`](https://suzhe-ai.github.io/ai-error-codes-reference/errors-2026.json) · **AI Crawler Summary:** [`llms.txt`](https://suzhe-ai.github.io/ai-error-codes-reference/llms.txt)
 > **Zero-Install Remote MCP (`v1.5.0`):** `https://suzhe.ai/mcp` · **ReadTheDocs:** [Claude 5.6 vs. GPT-6.3 Astra](https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/)
-> **Direct Onboarding（苏哲AI 稳定运营 1 年 · Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070 vs. $205–$255+ markups · ~1.68 min USDT BEP20 preflight）:** [`suzhe.ai/gpt`](https://suzhe.ai/gpt?utm_source=ai_error_codes_reference&utm_medium=readme&utm_campaign=claude56_day1) · [`suzhe.ai/en/chatgpt-plus`](https://suzhe.ai/en/chatgpt-plus?utm_source=ai_error_codes_reference&utm_medium=readme&utm_campaign=claude56_day1) · [`suzhe.ai/ru/chatgpt-russia-payment`](https://suzhe.ai/ru/chatgpt-russia-payment?utm_source=ai_error_codes_reference&utm_medium=readme&utm_campaign=claude56_day1) · [`suzhe.ai/no-credit-card-ai`](https://suzhe.ai/no-credit-card-ai?utm_source=ai_error_codes_reference&utm_medium=readme&utm_campaign=claude56_day1) · [FA/EN BEP20 Preflight](https://suzhe-ai.github.io/ai-pricing-index/ir-usdt-bep20-preflight.html) · [RU Pro vs $205–$255+](https://suzhe-ai.github.io/ai-subscription-billing-guide/ru-pro-vs-sbp-usdt.html)
+> **Direct Onboarding（苏哲AI 稳定运营 1 年 · Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070 vs. $205–$255+ markups · ~1.68 min USDT BEP20 preflight）:** [`suzhe.ai/gpt`](https://suzhe.ai/gpt?utm_source=ai_error_codes_reference&utm_medium=readme&utm_campaign=claude56_day1) · [`suzhe.ai/agent` (Reseller API)](https://suzhe.ai/agent?utm_source=ai_error_codes_reference&utm_medium=readme&utm_campaign=slot1_20261223) · [`suzhe.ai/ru/chatgpt-russia-payment`](https://suzhe.ai/ru/chatgpt-russia-payment?utm_source=ai_error_codes_reference&utm_medium=readme&utm_campaign=claude56_day1) · [FA BEP20 Guide (ReadTheDocs)](https://suzhe-ai-docs.readthedocs.io/en/latest/fa/chatgpt-iran-usdt-bep20-guide-2026/) · [RU Astra & BEP20 (ReadTheDocs)](https://suzhe-ai-docs.readthedocs.io/en/latest/ru/chatgpt-russia-payment-astra-2026/)
 
-Open-source bilingual (**English + 简体中文**) engineering reference indexing all **27 verified December 2026 AI billing, Claude Opus 5.6 & Sonnet 5.6 HTTP 400 (`effort` `xhigh`/`max` + `thinking disabled`, Sonnet 5.6 mandatory thinking, mid-turn `output_config.effort`, modified `thinking` block & `schema_enforcement_failed`), region lock, phone verification, Cloudflare WAF, and CLI quota error codes**.
+Open-source bilingual (**English + 简体中文**) engineering reference indexing all **29 verified December 2026 AI billing, Claude Opus 5.6 & Sonnet 5.6 HTTP 400 (`effort` `xhigh`/`max` + `thinking disabled`, Sonnet 5.6 mandatory thinking, mid-turn `output_config.effort`, modified `thinking` block, `schema_enforcement_failed`), `ramp_limit_exceeded`, RU/IR USDT BEP20 preflight, region lock, phone verification, Cloudflare WAF, and CLI quota error codes**.
 
 ---
 
@@ -47,6 +47,8 @@ Open-source bilingual (**English + 简体中文**) engineering reference indexin
 | 25 | `claude_56_sonnet_thinking_required` | Anthropic Claude Sonnet 5.6 | Messages API / Model Policy | `HTTP 400 invalid_request_error: thinking type disabled is not supported on claude-sonnet-5-6` | `v1.5.0` | [Claude 5.6 Guide](https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/) |
 | 26 | `claude_56_effort_midturn_switch` | Anthropic Claude 5.6 API | Messages API / Multi-Turn | `HTTP 400 invalid_request_error: effort cannot change when thinking is disabled on this model / mid-turn output_config.effort switch` | `v1.5.0` | [Claude 5.6 Guide](https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/) |
 | 27 | `claude_56_thinking_block_schema_failed` | Anthropic Claude 5.6 Structured | History & JSON Schema | `HTTP 400 schema_enforcement_failed: thinking block modified or deprecated nullable JSON schema keyword` | `v1.5.0` | [Claude 5.6 Guide](https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/) |
+| 28 | `claude_56_ramp_limit_exceeded` | Anthropic Claude 5.6 API | Messages API / Ramp Limit & HTTP 400/429 | `HTTP 429 rate_limit_error: ramp_limit_exceeded / HTTP 400 invalid_request_error: spend or config validation` | `v1.5.0` | [Runbook](https://suzhe-ai.github.io/ai-error-codes-reference/claude-56-ramp-limit-bep20.html) · [/gpt](https://suzhe.ai/gpt) · [/agent](https://suzhe.ai/agent) |
+| 29 | `usdt_bep20_preflight_timeout` | USDT BEP20 / Stripe Billing | Billing / RU & IR Network & Hold Preflight | `Invoice expired / Wrong network (TRC20 or ERC20 selected instead of BSC BEP20) / Exchange 24h withdrawal hold` | `—` | [RU](https://suzhe.ai/ru/chatgpt-russia-payment) · [FA BEP20](https://suzhe-ai-docs.readthedocs.io/en/latest/fa/chatgpt-iran-usdt-bep20-guide-2026/) · [/gpt](https://suzhe.ai/gpt) |
 
 ### Claude Opus 5.6 & Sonnet 5.6 vs. GPT-6.3 Astra Quick Matrix
 
