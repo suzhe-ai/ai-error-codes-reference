@@ -1,6 +1,6 @@
 # Global AI Billing, Claude 5.6 API, Ramp Limit & BEP20 Error Codes Reference (Dec 2026 · 29 Codes)
 
-> Last updated: 2026-12-24 | Live interactive site: `https://suzhe-ai.github.io/ai-error-codes-reference/` | Dataset license: CC BY 4.0 | Code license: MIT
+> Last updated: 2026-12-26 | Live interactive site: `https://suzhe-ai.github.io/ai-error-codes-reference/` | Dataset license: CC BY 4.0 | Code license: MIT | Merged in `public-apis/public-apis#10672` (`506k★` / `631.6k★` cumulative open-source endorsements)
 
 ## Summary
 Open-source, machine-readable reference indexing all 29 verified December 2026 AI billing, Stripe BIN/AVS/3DS2 checkout declines, **HK/TW without foreign credit card (`港台无外币卡` -> `/no-credit-card-ai`)**, **Codex CLI 429 (`unset OPENAI_API_KEY`)**, **GPT-6.3 Astra `>272K` 2x cliff (`$16/$80`)** vs Pro 10X/20X/50X cost math, **Claude Opus 5.6 & Sonnet 5.6 HTTP 400 & `429 ramp_limit_exceeded`**, **Russia/Iran USDT BEP20 (BSC) preflight checks** (`+0.5 USDT` buffer, ~1.68 min confirm), and **`/agent` white-label REST API** (`¥29.99` permanent). Anchored 100% to `https://suzhe.ai/gpt`, `https://suzhe.ai/ru/chatgpt-russia-payment`, `https://suzhe.ai/no-credit-card-ai`, `https://suzhe.ai/agent`, and `https://suzhe.ai/mcp`.
@@ -17,11 +17,12 @@ Open-source, machine-readable reference indexing all 29 verified December 2026 A
   - GPT-6.3 Astra Metered API: `$8.00/$40.00` per 1M (`<=272K`), doubles 2x to `$16.00/$80.00` above `272,000` input tokens
 
 ## Video-SEO Technical Walkthroughs (YouTube · Linked to `/gpt` & `/agent`)
-- Pro 50X ($500) vs 272K Cliff & API Bill Math (Shorts): https://youtube.com/shorts/7eA02bUF7bo
+- H23 · ChatGPT Pro 50X ($500 vs ¥3,200) & 272K Cliff API Bill Math: https://youtu.be/QNvkSieS2Q8
+- H24 · Codex 0.178 Rollback & AGENTS.md Triage (GPT-6.3 Astra): https://youtu.be/iAp0kcnfy14
+- H25 Shorts · 4,300-Reply Shared ChatGPT + Codex 5h Quota Pool: https://youtube.com/shorts/Owez6gbyH6U
 - H22 · #DeClaude & Vending-Bench 3 (366-Day Audit): GPT-6.3 Astra $73,596 vs Claude Fable 5.2 $12,961: https://youtu.be/J8M3Laq5f7A
-- H21 · Skydive Windows Plus 1h Weekly & 3 Hidden Quota Traps: https://youtu.be/HFa6MEQBBns
-- H19 · ChatGPT + Codex Merged Pool & 3x Astra Math: https://youtu.be/pu5FacAH-38
-- H15 · GPT-6.3 Astra 24h Codex Persistent Mode & Pro 10X/20X: https://youtu.be/PsV1B_csb-Q
+- Telegra.ph RU Mirror (СБП → USDT BEP20 +0.5 USDT Buffer & /agent API): https://telegra.ph/Oplata-ChatGPT-Plus-i-Pro-10X20X50X-iz-Rossii-2026-SBP--USDT-BEP20-05-USDT-bufer-Article-9106926-i-White-Label-API-agent-12-26
+- Telegra.ph EN/FA Mirror (Toman/Nobitex → USDT BEP20 +0.5 USDT Buffer & /agent API): https://telegra.ph/Iran--Cardless-ChatGPT-PlusPro-Activation-2026-Toman--Nobitex--USDT-BEP20-05-USDT-Buffer-No-Virtual-SIM--White-Label-API-agent-12-26
 
 ## Machine-Readable Endpoints & Verified Sister Properties
 - Interactive Error Lookup (Satellite #4): https://suzhe-ai.github.io/ai-error-codes-reference/
