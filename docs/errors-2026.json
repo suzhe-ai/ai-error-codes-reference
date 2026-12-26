@@ -26,7 +26,7 @@
     "ru_russia_payment": "https://suzhe.ai/ru/chatgpt-russia-payment?utm_source=ai_error_codes_reference&utm_medium=json&utm_campaign=slot1_20261223",
     "en_chatgpt_plus": "https://suzhe.ai/en/chatgpt-plus?utm_source=ai_error_codes_reference&utm_medium=json&utm_campaign=claude56_day1",
     "no_credit_card_ai": "https://suzhe.ai/no-credit-card-ai?utm_source=ai_error_codes_reference&utm_medium=json&utm_campaign=claude56_day1",
-    "readthedocs_fa_bep20": "https://suzhe-ai-docs.readthedocs.io/en/latest/fa/chatgpt-iran-usdt-bep20-guide-2026/",
+    "ir_usdt_bep20_preflight": "https://suzhe-ai.github.io/ai-pricing-index/ir-usdt-bep20-preflight.html",
     "readthedocs_ru_astra": "https://suzhe-ai-docs.readthedocs.io/en/latest/ru/chatgpt-russia-payment-astra-2026/",
     "bep20_preflight_guide": "https://suzhe-ai.github.io/ai-error-codes-reference/claude-56-ramp-limit-bep20.html",
     "payment_fixer": "https://suzhe.ai/en/ai-payment-fixer",
@@ -989,15 +989,15 @@
       "safe_fix_steps": [
         "Lock your exchange withdrawal network strictly to BSC (BEP20 / BNB Smart Chain)—never TRC20 or ERC20—on Bybit, OKX, Nobitex, Arzplus, TetherLand, or Trust Wallet.",
         "Pre-stage net invoice amount plus +0.3 to +1.0 USDT withdrawal fee in Spot/Funding (or self-custody wallet) and confirm zero 24h security/P2P T+1 holds before opening checkout.",
-        "Complete passwordless ChatGPT Plus/Pro onboarding via https://suzhe.ai/ru/chatgpt-russia-payment, https://suzhe-ai-docs.readthedocs.io/en/latest/fa/chatgpt-iran-usdt-bep20-guide-2026/, https://suzhe.ai/gpt, or https://suzhe.ai/agent."
+        "Complete passwordless ChatGPT Plus/Pro onboarding via https://suzhe.ai/ru/chatgpt-russia-payment, https://suzhe.ai/gpt, or https://suzhe.ai/agent."
       ],
       "safe_fix_steps_zh": [
         "在交易所或钱包提现页严格锁定 BSC (BEP20 / BNB Smart Chain)，切勿误选 TRC20 或 ERC20。",
         "开单前确保现货账户备妥实付额 + 0.3–1.0 USDT 提现手续费缓冲，并核验无 24 小时改密/P2P T+1 锁仓。",
-        "就绪后通过 suzhe.ai/ru/chatgpt-russia-payment、RTD 波斯语 BEP20 指南、suzhe.ai/gpt 或 suzhe.ai/agent 1–3 分钟完成直充。"
+        "就绪后通过 suzhe.ai/ru/chatgpt-russia-payment、suzhe.ai/gpt 或 suzhe.ai/agent 1–3 分钟完成直充。"
       ],
       "diagnostic_command": null,
-      "guide_url_en": "https://suzhe-ai-docs.readthedocs.io/en/latest/fa/chatgpt-iran-usdt-bep20-guide-2026/",
+      "guide_url_en": "https://suzhe.ai/gpt?utm_source=ai_error_codes_reference&utm_medium=json&utm_campaign=wo_20261226",
       "guide_url_zh": "https://suzhe.ai/ru/chatgpt-russia-payment?utm_source=ai_error_codes_reference&utm_medium=json&utm_campaign=slot1_20261223"
     }
   ]
